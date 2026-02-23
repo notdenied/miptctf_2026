@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0f1117;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+a {
+    color: #7eb8ff;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* ── Nav ────────────────────────────────────────────────── */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #161822;
+    border-bottom: 1px solid #252837;
+}
+
+.nav-brand a {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+}
+.nav-brand a:hover { text-decoration: none; }
+
+.nav-links {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.nav-links a {
+    color: #a0a8c0;
+    font-size: 0.95rem;
+}
+.nav-links a:hover {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ── Main ───────────────────────────────────────────────── */
+
+main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* ── Alert ──────────────────────────────────────────────── */
+
+.alert {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+.alert-success { background: #1a3a2a; color: #6ee7b7; }
+.alert-danger  { background: #3a1a1a; color: #fca5a5; }
+.alert-warning { background: #3a2e1a; color: #fcd34d; }
+.alert-info    { background: #1a2a3a; color: #93c5fd; }
+
+/* ── Hero ───────────────────────────────────────────────── */
+
+.hero {
+    text-align: center;
+    padding: 5rem 1rem;
+}
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    color: #fff;
+}
+.hero p {
+    font-size: 1.15rem;
+    color: #9ca3af;
+    margin-bottom: 2rem;
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+
+.btn {
+    display: inline-block;
+    padding: 0.65rem 1.4rem;
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+}
+.btn:hover {
+    background: #2563eb;
+    text-decoration: none;
+}
+.btn-outline {
+    background: transparent;
+    border: 1px solid #3b82f6;
+    color: #7eb8ff;
+}
+.btn-outline:hover {
+    background: rgba(59, 130, 246, 0.15);
+}
+.btn-sm {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+/* ── Form card ──────────────────────────────────────────── */
+
+.form-card {
+    background: #161822;
+    border: 1px solid #252837;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 440px;
+    margin: 0 auto;
+}
+.form-card h2 {
+    margin-bottom: 1.2rem;
+    color: #fff;
+}
+
+.form-card label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #a0a8c0;
+    font-size: 0.9rem;
+}
+
+.form-card input[type="text"],
+.form-card input[type="password"],
+.form-card input[type="url"],
+.form-card input[type="file"] {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background: #0f1117;
+    color: #e0e0e0;
+    font-size: 0.95rem;
+}
+
+.form-card code {
+    background: #252837;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.form-footer {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #9ca3af;
+}
+
+/* ── Gallery ────────────────────────────────────────────── */
+
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.gallery-header h2 {
+    color: #fff;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.gallery-card {
+    background: #161822;
+    border: 1px solid #252837;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.gallery-preview {
+    height: 180px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0d0e14;
+}
+.gallery-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+.gallery-info {
+    padding: 0.8rem;
+}
+.filename {
+    display: block;
+    font-size: 0.85rem;
+    color: #9ca3af;
+    margin-bottom: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.gallery-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* ── Empty state ────────────────────────────────────────── */
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: #9ca3af;
+}
+.empty-state p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}

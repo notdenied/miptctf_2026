@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ title or 'App' }}{% endblock %}
+{% block heading %}{{ title or 'App' }}{% endblock %}
+{% block content %}
+  {% if user %}
+  <p class="user-bar">Logged in as <strong>{{ user.username | safe }}</strong> (user_id: {{ user.id }}) — <a href="{{ url_for('logout') }}">Logout</a></p>
+  <nav class="nav">
+    <a href="{{ url_for('upload') }}">Upload file</a>
+    <a href="{{ url_for('files') }}">My files</a>
+    <a href="{{ url_for('notes_list') }}">Notes</a>
+    <a href="{{ url_for('new_note') }}">New note</a>
+  </nav>
+  {% else %}
+  <nav class="nav">
+    <a href="{{ url_for('register') }}">Register</a>
+    <a href="{{ url_for('login') }}">Login</a>
+  </nav>
+  {% endif %}
+{% endblock %}

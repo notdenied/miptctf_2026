@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }}{% endblock %}
+{% block heading %}{{ note.title }}{% endblock %}
+{% block content %}
+<nav class="nav">
+  <a href="{{ url_for('notes_list') }}">Notes</a>
+  <a href="{{ url_for('new_note') }}">New note</a>
+  <a href="{{ url_for('index') }}">Home</a>
+</nav>
+
+<div class="card">
+  <p style="color:var(--text-muted);font-size:0.9rem;margin:0 0 1rem;">{{ note.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+  <div style="white-space:pre-wrap;">{{ note.content }}</div>
+</div>
+<p><a href="{{ url_for('notes_list') }}">← Back to notes</a></p>
+{% endblock %}

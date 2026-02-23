@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ title or 'App' }}{% endblock %}
+{% block heading %}{{ title or 'App' }}{% endblock %}
+{% block content %}
+<nav class="nav">
+  <a href="{{ url_for('upload') }}">Upload file</a>
+  <a href="{{ url_for('notes_list') }}">Notes</a>
+  <a href="{{ url_for('new_note') }}">New note</a>
+  <a href="{{ url_for('index') }}">Home</a>
+</nav>
+
+{% if files %}
+<ul class="files">
+{% for f in files %}
+<li>
+  <span>{{ f.filename }} <small style="color:var(--text-muted);">({{ f.uploaded_at.strftime('%Y-%m-%d %H:%M') }})</small></span>
+  <span>
+    <a href="{{ url_for('download_file', file_id=f.id) }}">Download</a>
+    <a href="{{ url_for('edit_file', file_id=f.id) }}">Edit attrs</a>
+  </span>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<div class="card"><p style="margin:0;color:var(--text-muted);">No files uploaded yet.</p></div>
+{% endif %}
+{% endblock %}

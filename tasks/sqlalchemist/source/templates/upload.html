@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ title or 'App' }}{% endblock %}
+{% block heading %}{{ title or 'App' }}{% endblock %}
+{% block content %}
+<nav class="nav">
+  <a href="{{ url_for('files') }}">My files</a>
+  <a href="{{ url_for('notes_list') }}">Notes</a>
+  <a href="{{ url_for('new_note') }}">New note</a>
+  <a href="{{ url_for('index') }}">Home</a>
+</nav>
+
+<div class="card">
+  <p>Upload a file (max 1 MB) and set JSON attributes (meta):</p>
+  <form method="post" enctype="multipart/form-data">
+    <label>File</label>
+    <input type="file" name="file" required>
+    <button type="submit" class="btn primary">Upload</button>
+  </form>
+</div>
+{% endblock %}

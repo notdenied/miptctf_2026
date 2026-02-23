@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Заметки{% endblock %}
+{% block content %}
+<h1>Заметки</h1>
+<p class="small">Мини‑сервис для хранения небольших заметок.</p>
+
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+<form method="POST">
+  <label class="small">Заголовок</label>
+  <input type="text" name="title" placeholder="Например: идея для задачи">
+  <label class="small">Текст</label>
+  <textarea name="body" rows="4" placeholder="Текст заметки..."></textarea>
+  <button type="submit">Сохранить</button>
+</form>
+
+<h2>Сохранённые заметки</h2>
+{% if notes %}
+  {% for n in notes %}
+  <div class="note">
+    <div class="note-title">{{ n.title }}</div>
+    <div>{{ n.body | safe }}</div>
+  </div>
+  {% endfor %}
+{% else %}
+<p class="small">Пока ничего нет.</p>
+{% endif %}
+{% endblock %}

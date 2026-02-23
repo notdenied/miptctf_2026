@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Вход — PhotoDrop{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h2>Вход</h2>
+    <form method="POST">
+        <label for="username">Имя пользователя</label>
+        <input type="text" id="username" name="username" required autofocus>
+
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit" class="btn">Войти</button>
+    </form>
+    <p class="form-footer">Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
+</div>
+{% endblock %}

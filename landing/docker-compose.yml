@@ -1,0 +1,8 @@
+services:
+  landing:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "${SITE_PORT:-8080}:80"
+    restart: unless-stopped

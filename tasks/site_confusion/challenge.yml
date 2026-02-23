@@ -1,0 +1,24 @@
+name: site_confusion
+author: d3n13d
+category: web_mipt_ctf_quals_2026
+description: |
+  Это что, ещё одно приложение для заметок?
+
+  Получить и настроить свой домен можно тут: [https://desec.io](https://desec.io)
+value: 200
+state: hidden
+type: docker
+
+extra:
+  docker_image: web_mipt_ctf_quals_2026_site_confusion:latest
+
+attribution: "Author: [d3n13d](https://t.me/notdenied)"
+image: null
+protocol: null
+host: null
+
+files:
+  - build/source.tar.gz
+
+flags:
+  - MIPT{n3w_dnS_f3at4r3s_enj013r}

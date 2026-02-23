@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Партнёры — ${CTF_NAME}</title>
+    <meta name="description"
+        content="Партнёры и спонсоры ${CTF_NAME}. Стань частью крупнейшего студенческого CTF-соревнования." />
+    <link rel="stylesheet" href="css/style.css?v=2" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚩</text></svg>" />
+</head>
+
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-orbs"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">🚩</div>
+            ${CTF_NAME}
+        </a>
+        <button class="hamburger" aria-label="Меню" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="rules.html">Правила</a></li>
+            <li><a href="partners.html" class="active">Партнёры</a></li>
+            <li><a href="${BOARD_URL}" class="nav-cta" data-board-link>Регистрация</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+
+        <!-- Page Header -->
+        <section class="page-header">
+            <h1>🤝 Партнёры</h1>
+            <p>Компании и организации, которые делают MIPT CTF возможным</p>
+        </section>
+
+        <!-- Partners Grid -->
+        <section class="section">
+            <h2 class="section-title">Генеральные партнёры</h2>
+            <p class="section-subtitle">Лидеры индустрии кибербезопасности</p>
+
+            <div class="partners-grid">
+
+                <div class="partner-card">
+                    <div class="partner-logo"
+                        style="background: linear-gradient(135deg, #1e3a5f, #3b82f6); display:flex; align-items:center; justify-content:center; font-size:2rem; color:#fff; font-weight:900;">
+                        PT</div>
+                    <h3>Positive Technologies</h3>
+                    <p>Генеральный партнёр</p>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo"
+                        style="background: linear-gradient(135deg, #1a1a2e, #e94560); display:flex; align-items:center; justify-content:center; font-size:2rem; color:#fff; font-weight:900;">
+                        KL</div>
+                    <h3>Kaspersky</h3>
+                    <p>Партнёр по образованию</p>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo"
+                        style="background: linear-gradient(135deg, #0d1117, #58a6ff); display:flex; align-items:center; justify-content:center; font-size:2rem; color:#fff; font-weight:900;">
+                        YX</div>
+                    <h3>Yandex Security</h3>
+                    <p>Технологический партнёр</p>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo"
+                        style="background: linear-gradient(135deg, #1a1a2e, #34d399); display:flex; align-items:center; justify-content:center; font-size:2rem; color:#fff; font-weight:900;">
+                        BI</div>
+                    <h3>BI.ZONE</h3>
+                    <p>Партнёр инфраструктуры</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Organisers -->
+        <section class="section" style="padding-top:0;">
+            <h2 class="section-title">Организаторы</h2>
+            <p class="section-subtitle">При поддержке</p>
+
+            <div class="partners-grid">
+
+                <div class="partner-card">
+                    <div class="partner-logo"
+                        style="background: linear-gradient(135deg, #1e1b4b, #a78bfa); display:flex; align-items:center; justify-content:center; font-size:1.6rem; color:#fff; font-weight:900;">
+                        МФТИ</div>
+                    <h3>МФТИ</h3>
+                    <p>Московский физико-технический институт</p>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo"
+                        style="background: linear-gradient(135deg, #1a1a2e, #f472b6); display:flex; align-items:center; justify-content:center; font-size:1.4rem; color:#fff; font-weight:900;">
+                        SEC</div>
+                    <h3>MIPT Security Club</h3>
+                    <p>Студенческий клуб кибербезопасности</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section" style="padding-top:0;">
+            <div class="cta-section">
+                <h2>Стать партнёром</h2>
+                <p>Хотите поддержать соревнование? Свяжитесь с нами для обсуждения партнёрства.</p>
+                <a href="mailto:ctf@mipt.ru" class="btn-primary">
+                    ✉️ Написать нам
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 ${CTF_NAME} — МФТИ. Все права защищены.</p>
+        <p style="margin-top:.5rem;">
+            <a href="https://t.me/miptctf">Telegram</a> &nbsp;·&nbsp;
+            <a href="mailto:ctf@mipt.ru">ctf@mipt.ru</a>
+        </p>
+    </footer>
+
+    <script src="js/env.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

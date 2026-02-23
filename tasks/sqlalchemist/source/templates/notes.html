@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ title or 'Notes' }}{% endblock %}
+{% block heading %}{{ title or 'Notes' }}{% endblock %}
+{% block content %}
+<nav class="nav">
+  <a href="{{ url_for('upload') }}">Upload file</a>
+  <a href="{{ url_for('files') }}">My files</a>
+  <a href="{{ url_for('new_note') }}">New note</a>
+  <a href="{{ url_for('index') }}">Home</a>
+</nav>
+
+{% if notes %}
+<ul class="notes">
+{% for n in notes %}
+<li>
+  <span><strong>{{ n.title }}</strong> <small style="color:var(--text-muted);">({{ n.created_at.strftime('%Y-%m-%d %H:%M') }})</small></span>
+  <span><a href="{{ url_for('view_note', note_id=n.id) }}">View</a></span>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<div class="card"><p style="margin:0;color:var(--text-muted);">No notes yet.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ title or 'App' }}{% endblock %}
+{% block heading %}{{ title or 'App' }}{% endblock %}
+{% block content %}
+<nav class="nav">
+  <a href="{{ url_for('files') }}">My files</a>
+  <a href="{{ url_for('notes_list') }}">Notes</a>
+  <a href="{{ url_for('index') }}">Home</a>
+</nav>
+
+<div class="card">
+  <h2>Edit file attributes: {{ file.filename }}</h2>
+  <p style="color:var(--text-muted);margin-bottom:1rem;">Filename: {{ file.filename }} · Content-Type: {{ file.content_type }}</p>
+  <form method="post">
+    <label>New attrs (JSON)</label>
+    <textarea name="meta" rows="10" placeholder='{"content_type":"text/plain"}'></textarea>
+    <button type="submit" class="btn primary">Save</button>
+  </form>
+</div>
+<p><a href="{{ url_for('files') }}">← Back to files</a></p>
+{% endblock %}

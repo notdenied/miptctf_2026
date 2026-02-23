@@ -1,0 +1,60 @@
+services:
+    ctfd:
+        image: ctfd-with-docker-plugin:latest
+        container_name: ctfd
+        restart: unless-stopped
+        environment:
+            - UPLOAD_FOLDER=/var/uploads
+            - LOG_FOLDER=/var/log/CTFd
+            - WORKERS=4
+            - DATABASE_URL=${DATABASE_URL}
+            - REDIS_URL=${REDIS_URL}
+            - SECRET_KEY=${SECRET_KEY}
+        volumes:
+            - uploads:/var/uploads
+            - logs:/var/log/CTFd
+        depends_on:
+            - db
+            - redis
+        networks:
+            - ctfdnet
+        ports:
+            - "13337:8000"
+
+    db:
+        image: mysql:9.4
+        container_name: ctfd_db
+        restart: unless-stopped
+        environment:
+            - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+            - MYSQL_DATABASE=${MYSQL_DATABASE}
+            - MYSQL_USER=${MYSQL_USER}
+            - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+        volumes:
+            - db_data:/var/lib/mysql
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+        networks:
+            - ctfdnet
+
+    redis:
+        image: redis:8.2
+        container_name: ctfd_redis
+        restart: unless-stopped
+        volumes:
+            - redis_data:/data
+        networks:
+            - ctfdnet
+
+volumes:
+    db_data:
+    redis_data:
+    uploads:
+    logs:
+
+networks:
+    ctfdnet:
+        driver: bridge

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ title or 'New note' }}{% endblock %}
+{% block heading %}{{ title or 'New note' }}{% endblock %}
+{% block content %}
+<nav class="nav">
+  <a href="{{ url_for('notes_list') }}">Notes</a>
+  <a href="{{ url_for('files') }}">My files</a>
+  <a href="{{ url_for('index') }}">Home</a>
+</nav>
+
+<div class="card">
+  <form method="post">
+    <label>Title</label>
+    <input type="text" name="title" required maxlength="200" placeholder="Note title">
+    <label>Content</label>
+    <textarea name="content" maxlength="10000" placeholder="Write your note..."></textarea>
+    <button type="submit" class="btn primary">Create note</button>
+  </form>
+</div>
+{% endblock %}

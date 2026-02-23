@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Обратная связь{% endblock %}
+{% block content %}
+<h1>Обратная связь</h1>
+<p class="small">
+  Укажи страницу и обратную связь по ней, и мы обязательно рассмотрим твоё обращение!
+</p>
+
+<div class="feedback-box">
+  <form method="POST">
+    <label class="small">URL для проверки</label>
+    <input type="text" name="url" placeholder="https://example.com/" required>
+    <label class="small">Комментарий (необязательно)</label>
+    <input type="text" name="feedback" placeholder="Какой крутой сайт!">
+    <button type="submit">Отправить</button>
+  </form>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+</div>
+
+{% if result_html %}
+<h2>Результат:</h2>
+<textarea readonly rows="12">{{ result_html }}</textarea>
+{% endif %}
+{% endblock %}

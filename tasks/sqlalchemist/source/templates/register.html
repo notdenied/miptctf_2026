@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ title or 'App' }}{% endblock %}
+{% block heading %}{{ title or 'App' }}{% endblock %}
+{% block content %}
+<div class="card">
+  <form method="post">
+    <label>Username</label>
+    <input type="text" name="username" required autocomplete="username">
+    <label>Password</label>
+    <input type="password" name="password" required autocomplete="new-password">
+    <button type="submit" class="btn primary">Register</button>
+  </form>
+</div>
+<p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+{% endblock %}

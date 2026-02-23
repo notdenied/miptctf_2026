@@ -1,0 +1,22 @@
+name: photo_storage
+author: d3n13d
+category: web_mipt_ctf_quals_2026
+description: |
+  Загрузил таску в ChatGPT? Чел, хорош. Загрузи теперь XSS в картинке.
+value: 200
+state: hidden
+type: docker
+
+extra:
+  docker_image: web_mipt_ctf_quals_2026_photo_storage:latest
+
+attribution: "Author: [d3n13d](https://t.me/notdenied)"
+image: null
+protocol: null
+host: null
+
+files:
+  - build/source.tar.gz
+
+flags:
+  - MIPT{p4rs1ng_1s_alw4ys_f4nny}

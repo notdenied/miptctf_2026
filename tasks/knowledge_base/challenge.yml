@@ -1,0 +1,23 @@
+name: knowledge_base
+author: d3n13d
+category: web_mipt_ctf_quals_2026
+description: |
+  Мы добавили все известные нам техники защиты информации, чтобы у тебя точно ничего не получилось.
+
+value: 200
+state: hidden
+type: docker
+
+extra:
+  docker_image: web_mipt_ctf_quals_2026_knowledge_base:latest
+
+attribution: "Author: [d3n13d](https://t.me/notdenied)"
+image: null
+protocol: null
+host: null
+
+files:
+  - build/source.tar.gz
+
+flags:
+  - MIPT{h4h4_s1d3_ch4nnel_l34k_aga1n}

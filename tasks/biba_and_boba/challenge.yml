@@ -1,0 +1,21 @@
+name: biba_and_boba
+author: d3n13d
+category: web_mipt_ctf_quals_2026
+description: Самый быстрый 🚀 и безопасный 🧡 сервис 🦀, что вы когда-либо видели. ✨
+value: 200
+state: hidden
+type: docker
+
+extra:
+  docker_image: web_mipt_ctf_quals_2026_biba_and_boba:latest
+
+attribution: "Author: [d3n13d](https://t.me/notdenied)"
+image: null
+protocol: null
+host: null
+
+files:
+  - build/source.tar.gz
+
+flags:
+  - MIPT{y3t_an0th3r_s1d3_ch4nn3l}

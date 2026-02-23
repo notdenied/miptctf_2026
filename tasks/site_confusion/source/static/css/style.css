@@ -1,0 +1,139 @@
+:root {
+  --bg: #fafafa;
+  --surface: #fff;
+  --border: #e0e0e0;
+  --text: #1a1a1a;
+  --text-muted: #555;
+  --accent: #0066cc;
+  --accent-hover: #0051a8;
+  --error: #b00020;
+  --note-bg: #f5f5f5;
+  --feedback-bg: #eef5ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2 {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; margin-top: 1.5rem; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+header strong { font-size: 1.1rem; }
+
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  margin-left: 0.5rem;
+}
+
+nav a:hover { text-decoration: underline; }
+
+.small {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.error {
+  color: var(--error);
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  background: #ffebee;
+  border-radius: 6px;
+}
+
+.note {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--note-bg);
+  margin: 0.5rem 0;
+  border: 1px solid var(--border);
+}
+
+.note-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+form { margin: 1rem 0; }
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font: inherit;
+  background: var(--surface);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.15);
+}
+
+textarea { resize: vertical; min-height: 80px; }
+
+button {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 0;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+button:hover { background: var(--accent-hover); }
+
+.feedback-box {
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  background: var(--feedback-bg);
+  border: 1px solid #c5d9f5;
+  margin: 1rem 0;
+}
+
+.feedback-box textarea[readonly] {
+  margin-top: 0.75rem;
+  background: var(--surface);
+  font-size: 0.85rem;
+}
+
+footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
