@@ -6,7 +6,7 @@ services:
         environment:
             - UPLOAD_FOLDER=/var/uploads
             - LOG_FOLDER=/var/log/CTFd
-            - WORKERS=4
+            - WORKERS=8
             - DATABASE_URL=${DATABASE_URL}
             - REDIS_URL=${REDIS_URL}
             - SECRET_KEY=${SECRET_KEY}
@@ -19,7 +19,7 @@ services:
         networks:
             - ctfdnet
         ports:
-            - "13337:8000"
+            - "8081:8000"
 
     db:
         image: mysql:9.4
