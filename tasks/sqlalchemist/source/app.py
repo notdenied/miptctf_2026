@@ -282,7 +282,7 @@ def init_db_and_seed():
         )
         s.add(not_flag_file)
         flag_note = Note(
-            title='my dear flag <3',
+            title='my dear true flag <3',
             content=FLAG,
             created_at=datetime.now(),
             user_id=1
@@ -294,4 +294,4 @@ def init_db_and_seed():
 
 if __name__ == '__main__':
     init_db_and_seed()
-    app.run(debug=False, host="0.0.0.0", port=15000, use_reloader=False)
+    app.run(debug=False, host="0.0.0.0", port=15000)

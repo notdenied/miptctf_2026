@@ -4,7 +4,7 @@ category: web_mipt_ctf_quals_2026
 description: |
   Это что, ещё одно приложение для заметок?
 
-  Получить и настроить свой домен можно тут: [https://desec.io](https://desec.io)
+  Если нужно, получить и настроить свой домен можно тут: [https://desec.io](https://desec.io)
 value: 200
 state: hidden
 type: docker
