@@ -3,12 +3,18 @@ author: d3n13d
 category: web_mipt_ctf_quals_2026
 description: |
   Загрузил таску в ChatGPT? Чел, хорош. Загрузи теперь картинку в галерею.
-value: 200
+
 state: hidden
-type: docker
+
+type: docker_dynamic
+value: 1 # ctfcli stub
 
 extra:
-  docker_image: web_mipt_ctf_quals_2026_photo_storage:latest
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+  docker_image: photo_storage:latest
 
 attribution: "Author: [d3n13d](https://t.me/notdenied)"
 image: null

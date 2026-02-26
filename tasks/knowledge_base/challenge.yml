@@ -4,12 +4,17 @@ category: web_mipt_ctf_quals_2026
 description: |
   Мы добавили все известные нам техники защиты информации, чтобы у тебя точно ничего не получилось.
 
-value: 200
 state: hidden
-type: docker
+
+type: docker_dynamic
+value: 1 # ctfcli stub
 
 extra:
-  docker_image: web_mipt_ctf_quals_2026_knowledge_base:latest
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+  docker_image: knowledge_base:latest
 
 attribution: "Author: [d3n13d](https://t.me/notdenied)"
 image: null

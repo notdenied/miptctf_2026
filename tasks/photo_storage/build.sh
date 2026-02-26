@@ -28,6 +28,7 @@ else
 fi
 
 # 3. Сжимаем папку
+rm -rf build
 mkdir -p build
 ARCHIVE_NAME="build/source.tar.gz"
 

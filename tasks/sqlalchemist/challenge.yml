@@ -2,12 +2,18 @@ name: sqlalch3mist
 author: d3n13d
 category: web_mipt_ctf_quals_2026
 description: "Снова _нахимичил_..."
-value: 200
+
 state: hidden
-type: docker
+
+type: docker_dynamic
+value: 1 # ctfcli stub
 
 extra:
-  docker_image: web_mipt_ctf_quals_2026_sqlalchemist:latest
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+  docker_image: sqlalch3mist:latest
 
 attribution: "Author: [d3n13d](https://t.me/notdenied)"
 image: null

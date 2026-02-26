@@ -2,12 +2,18 @@ name: biba_and_boba
 author: d3n13d
 category: web_mipt_ctf_quals_2026
 description: Самый быстрый 🚀 и безопасный 🧡 сервис 🦀, что вы когда-либо видели. ✨
-value: 200
+
 state: hidden
-type: docker
+
+type: docker_dynamic
+value: 1 # ctfcli stub
 
 extra:
-  docker_image: web_mipt_ctf_quals_2026_biba_and_boba:latest
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+  docker_image: biba_and_boba:latest
 
 attribution: "Author: [d3n13d](https://t.me/notdenied)"
 image: null
