@@ -2,7 +2,7 @@ name: photo_storage
 author: d3n13d
 category: web_mipt_ctf_quals_2026
 description: |
-  Загрузил таску в ChatGPT? Чел, хорош. Загрузи теперь XSS в картинке.
+  Загрузил таску в ChatGPT? Чел, хорош. Загрузи теперь картинку в галерею.
 value: 200
 state: hidden
 type: docker
