@@ -3,7 +3,7 @@ author: d3n13d
 category: web
 description: "Снова _нахимичил_..."
 
-state: hidden
+state: visible
 
 type: docker_dynamic
 value: 1 # ctfcli stub

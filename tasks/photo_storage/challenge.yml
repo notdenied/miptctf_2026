@@ -4,7 +4,7 @@ category: web
 description: |
   Загрузил таску в ChatGPT? Чел, хорош. Загрузи теперь картинку в галерею.
 
-state: hidden
+state: visible
 
 type: docker_dynamic
 value: 1 # ctfcli stub

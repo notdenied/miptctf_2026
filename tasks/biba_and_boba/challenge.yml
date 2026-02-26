@@ -3,7 +3,7 @@ author: d3n13d
 category: web
 description: Самый быстрый 🚀 и безопасный 🧡 сервис 🦀, что вы когда-либо видели. ✨
 
-state: hidden
+state: visible
 
 type: docker_dynamic
 value: 1 # ctfcli stub

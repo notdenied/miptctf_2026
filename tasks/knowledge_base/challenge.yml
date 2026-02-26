@@ -4,7 +4,7 @@ category: web
 description: |
   Мы добавили все известные нам техники защиты информации, чтобы у тебя точно ничего не получилось.
 
-state: hidden
+state: visible
 
 type: docker_dynamic
 value: 1 # ctfcli stub

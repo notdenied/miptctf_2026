@@ -6,7 +6,7 @@ description: |
 
   Если нужно, получить и настроить свой домен можно тут: [https://desec.io](https://desec.io)
 
-state: hidden
+state: visible
 
 type: docker_dynamic
 value: 1 # ctfcli stub
