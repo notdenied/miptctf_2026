@@ -184,7 +184,6 @@ def edit_file(file_id):
         try:
             raw = request.form.get('meta', '').strip()
             file_attrs = json.loads(raw)
-            assert isinstance(file_attrs, dict), "json not dict!"
             apply_json_to_object(file, file_attrs, max_depth=4)
             db_session.add(file)
             db_session.commit()

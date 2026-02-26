@@ -225,7 +225,6 @@ def gallery():
 
 @app.route("/file/<file_id>")
 def public_file(file_id):
-    """Публичная ссылка — не требует авторизации."""
     db = get_db()
     row = db.execute("SELECT * FROM files WHERE id = ?", (file_id,)).fetchone()
     if row is None:
@@ -246,7 +245,6 @@ REPORT_COOLDOWN = 60  # seconds
 
 
 def _visit_url(url: str) -> str:
-    """Bot visits the URL with FLAG in cookies."""
     with bot_lock:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
