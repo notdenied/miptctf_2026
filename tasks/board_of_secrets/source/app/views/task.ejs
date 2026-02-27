@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Task #<%= task.id %> — Board of Secrets</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav>
+        <a href="/">Board</a>
+        <a href="/stats">Stats</a>
+        <a href="/report">Report to Admin</a>
+        <% if (user) { %>
+            <a href="/logout">Logout (<%= user.username %>)</a>
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+                <% } %>
+    </nav>
+
+    <div class="container">
+        <h1>Task #<%= task.id %>: <%= task.title %>
+        </h1>
+        <p>
+            <%= task.description %>
+        </p>
+
+        <% if (task.has_attachment) { %>
+            <h3>Attachment</h3>
+            <p><a href="/task/<%= task.id %>/<%= task.attachment_name %>">📎 <%= task.attachment_name %></a></p>
+            <% } %>
+
+                <a href="/" class="back">&larr; Back to Board</a>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+name: board_of_secrets
+author: d3n13d
+category: web
+description: |
+  Где-то за семью проксями скрыт большой-большой секрет.
+
+state: visible
+
+type: docker_dynamic
+value: 1 # ctfcli stub
+
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+  docker_image: board_of_secrets:latest
+
+attribution: "Author: [d3n13d](https://t.me/notdenied)"
+image: null
+protocol: null
+host: null
+
+files:
+  - build/source.tar.gz
+
+flags:
+  - MIPT{56343b01}

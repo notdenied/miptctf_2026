@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register — Board of Secrets</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav>
+        <a href="/">Board</a>
+        <a href="/stats">Stats</a>
+        <a href="/report">Report to Admin</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </nav>
+
+    <div class="container">
+        <h1>📝 Register</h1>
+        <% if (error) { %>
+            <p style="color: #e94560;">
+                <%= error %>
+            </p>
+            <% } %>
+                <form method="POST" action="/register" class="task-form">
+                    <input type="text" name="username" placeholder="Username" required />
+                    <input type="password" name="password" placeholder="Password" required />
+                    <button type="submit">Register</button>
+                </form>
+                <p>Already have an account? <a href="/login" style="color:#53d8fb">Login</a></p>
+    </div>
+</body>
+
+</html>
