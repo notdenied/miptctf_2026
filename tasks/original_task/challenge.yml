@@ -1,8 +1,8 @@
-name: site_confusion
+name: original_task
 author: d3n13d
 category: web
 description: |
-  Это что, ещё одно приложение для заметок?
+  Это что, **очередное** приложение для заметок?
 
   Если нужно, получить и настроить свой домен можно тут: [https://desec.io](https://desec.io)
 
@@ -16,7 +16,7 @@ extra:
   initial: 1000
   minimum: 100
   decay: 50
-  docker_image: site_confusion:latest
+  docker_image: original_task:latest
 
 attribution: "Author: [d3n13d](https://t.me/notdenied)"
 image: null
