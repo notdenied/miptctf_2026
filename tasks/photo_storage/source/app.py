@@ -4,6 +4,7 @@ import time
 import uuid
 import sqlite3
 import hashlib
+import subprocess
 import threading
 
 from PIL import Image
@@ -26,11 +27,12 @@ from playwright.sync_api import sync_playwright
 
 # ── Config ────────────────────────────────────────────────────────────────────
 
-FLAG = os.environ.get("FLAG", "MIPT{test_flag}")
+ADMIN_USERNAME = "admin"
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "sup3r_s3cr3t_4dm1n")
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-key-change-me")
 UPLOAD_DIR = os.environ.get("UPLOAD_DIR", "/tmp/photos")
 DATABASE = os.environ.get("DATABASE", "/tmp/photo_storage.db")
-APP_PORT = int(os.environ.get("APP_PORT", "4440"))
+APP_PORT = int(os.environ.get("APP_PORT", "3000"))
 BOT_TIMEOUT = int(os.environ.get("BOT_TIMEOUT", "5000"))
 
 ALLOWED_IMAGE_TYPES = ["png", "jpeg", "gif", "webp"]
@@ -39,6 +41,8 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 app = Flask(__name__)
 app.secret_key = SECRET_KEY
+app.config['SESSION_COOKIE_HTTPONLY'] = False
+app.config['SESSION_COOKIE_SECURE'] = False
 
 # ── Database helpers ──────────────────────────────────────────────────────────
 
@@ -77,6 +81,17 @@ def init_db():
         )"""
     )
     db.commit()
+
+    # Create admin user if not exists
+    try:
+        db.execute(
+            "INSERT INTO users (username, password_hash) VALUES (?, ?)",
+            (ADMIN_USERNAME, hash_password(ADMIN_PASSWORD)),
+        )
+        db.commit()
+    except sqlite3.IntegrityError:
+        pass
+
     db.close()
 
 
@@ -105,6 +120,22 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated
 
+
+def admin_required(f):
+    from functools import wraps
+
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        user = current_user()
+        if user is None:
+            flash("Пожалуйста, войдите в систему.", "warning")
+            return redirect(url_for("login"))
+        if user["username"] != ADMIN_USERNAME:
+            flash("Доступ запрещён.", "danger")
+            return redirect(url_for("index"))
+        return f(*args, **kwargs)
+    return decorated
+
 # ── Routes ────────────────────────────────────────────────────────────────────
 
 
@@ -121,6 +152,10 @@ def register():
 
         if not username or not password:
             flash("Введите имя пользователя и пароль.", "danger")
+            return render_template("register.html")
+
+        if username == ADMIN_USERNAME:
+            flash("Это имя пользователя зарезервировано.", "danger")
             return render_template("register.html")
 
         db = get_db()
@@ -236,6 +271,57 @@ def public_file(file_id):
         download_name=row["original_name"],
     )
 
+# ── Admin panel ───────────────────────────────────────────────────────────────
+
+
+@app.route("/admin")
+@admin_required
+def admin_panel():
+    db = get_db()
+    files = db.execute(
+        "SELECT files.*, users.username FROM files "
+        "JOIN users ON files.user_id = users.id "
+        "ORDER BY files.rowid DESC"
+    ).fetchall()
+    return render_template("admin.html", user=current_user(), files=files)
+
+
+@app.route("/admin/compress", methods=["POST"])
+@admin_required
+def admin_compress():
+    file_id = (request.form.get("file_id") or "").strip()
+    quality = (request.form.get("quality") or "").strip()
+
+    if not file_id or not quality:
+        flash("Укажите файл и качество.", "danger")
+        return redirect(url_for("admin_panel"))
+
+    db = get_db()
+    row = db.execute("SELECT * FROM files WHERE id = ?", (file_id,)).fetchone()
+    if row is None:
+        flash("Файл не найден.", "danger")
+        return redirect(url_for("admin_panel"))
+
+    input_path = row["stored_path"]
+    output_path = input_path + "_compressed"
+
+    cmd = f"convert {input_path} -quality {quality} {output_path}"
+    try:
+        result = subprocess.run(
+            cmd, shell=True, capture_output=True, text=True, timeout=10
+        )
+        output = result.stdout + result.stderr
+        if result.returncode == 0:
+            flash(f"Сжатие завершено. {output}", "success")
+        else:
+            flash(f"Ошибка convert: {output}", "danger")
+    except subprocess.TimeoutExpired:
+        flash("Таймаут операции.", "danger")
+    except Exception as e:
+        flash(f"Ошибка: {e}", "danger")
+
+    return redirect(url_for("admin_panel"))
+
 # ── Bot / Report ──────────────────────────────────────────────────────────────
 
 
@@ -249,19 +335,28 @@ def _visit_url(url: str) -> str:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
             ctx = browser.new_context()
-            ctx.add_cookies([
-                {
-                    "name": "flag",
-                    "value": FLAG,
-                    "domain": "localhost:4440",
-                    "path": "/",
-                }
-            ])
             page = ctx.new_page()
+
+            # Bot logs in as admin first
+            try:
+                page.goto(
+                    f"http://127.0.0.1:{APP_PORT}/login",
+                    wait_until="networkidle",
+                    timeout=BOT_TIMEOUT,
+                )
+                page.fill('input[name="username"]', ADMIN_USERNAME)
+                page.fill('input[name="password"]', ADMIN_PASSWORD)
+                page.click('button[type="submit"]')
+                page.wait_for_load_state("networkidle", timeout=BOT_TIMEOUT)
+            except Exception as err:
+                print('bot cant login:', err)
+
+            # Now visit the reported URL
             try:
                 page.goto(url, wait_until="networkidle", timeout=BOT_TIMEOUT)
             except Exception:
                 pass
+
             browser.close()
     return "OK"
 

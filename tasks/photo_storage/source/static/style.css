@@ -237,3 +237,97 @@ main {
     margin-bottom: 1rem;
     font-size: 1.1rem;
 }
+
+/* ── Admin panel ───────────────────────────────────────────── */
+
+.nav-admin {
+    color: #f59e0b !important;
+    font-weight: 600;
+}
+.nav-admin:hover {
+    color: #fbbf24 !important;
+}
+
+.admin-panel h2 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+}
+
+.admin-section {
+    background: #161822;
+    border: 1px solid #252837;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.admin-section h3 {
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.admin-hint {
+    color: #9ca3af;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+.admin-hint code {
+    background: #252837;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.compress-form label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #a0a8c0;
+    font-size: 0.9rem;
+}
+.compress-form select,
+.compress-form input[type="text"] {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background: #0f1117;
+    color: #e0e0e0;
+    font-size: 0.95rem;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.admin-table th,
+.admin-table td {
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid #252837;
+    font-size: 0.9rem;
+}
+.admin-table th {
+    color: #a0a8c0;
+    font-weight: 600;
+}
+.admin-table td {
+    color: #e0e0e0;
+}
+.admin-table code {
+    background: #252837;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #93c5fd;
+}
+
+.preview-cell {
+    width: 60px;
+}
+.preview-cell img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+

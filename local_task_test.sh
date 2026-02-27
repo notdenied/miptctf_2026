@@ -3,4 +3,4 @@ IFS='/' read -r -a arr <<< $1
 (docker image rm $1 || true)
 docker build -t $1 ./tasks/$1/source
 (docker stop mipt_ctf_test_task || true) && (docker rm mipt_ctf_test_task || true)
-docker run --name mipt_ctf_test_task -p 4440:3000 $1
+docker run --name mipt_ctf_test_task -p 3000:3000 $1
