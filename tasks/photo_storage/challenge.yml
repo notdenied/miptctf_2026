@@ -16,7 +16,7 @@ extra:
   decay: 50
   docker_image: photo_storage:latest
 
-attribution: "Author: [d3n13d](https://t.me/notdenied)"
+attribution: "Authors: [d3n13d](https://t.me/notdenied), [s41nt0l3xus](https://t.me/s41nt0l3xus)"
 image: null
 protocol: null
 host: null
