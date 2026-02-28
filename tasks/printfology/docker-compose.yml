@@ -1,0 +1,11 @@
+services:
+  printf:
+    build: .
+    container_name: printf-container
+    ports:
+      - 45000:5000
+    privileged: true
+    restart: always
+    environment:
+      - JAIL_TIME=300
+      - JAIL_CPU=500

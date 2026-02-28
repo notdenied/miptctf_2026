@@ -1,0 +1,22 @@
+name: "printfology"
+author: "s41nt0l3xus"
+category: pwn
+description: |
+  Сможешь ли ты сдать экзамен по Принтфологии? Не волнуйся, там тольно один вопрос...
+
+  Can you pass the Printfology exam? Don't worry, there's only one question...
+attribution: "Author: [s41nt0l3xus](https://t.me/s41nt0l3xus)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+type: dynamic
+connection_info: nc 45.12.114.80 45000
+flags:
+    - MIPT{c0ngr4ts_w1th_Pr1ntf0l0gy_d3gr33!%!%!%!}
+files:
+    - build/printfology.tar.gz
+state: visible
+version: "0.1"

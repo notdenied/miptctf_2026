@@ -1,0 +1,9 @@
+#!/bin/bash
+
+docker exec -i pwn-debug bash -c 'kill -9 `pidof gdbserver`'
+docker exec -i pwn-debug bash -c 'gdbserver --attach :1338 `pidof chall`' &
+gdb -ex 'target remote :31338' \
+  -ex 'brva 0x50E0 ld' \
+  -ex 'set $printf_tables=$base("libc")+0x2146E0' \
+  -ex 'b *vuln+147' \
+  -ex 'c'
