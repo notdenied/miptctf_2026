@@ -32,8 +32,6 @@ async def proxy_handler(request: web.Request) -> web.StreamResponse:
             resp_body = await upstream_resp.read()
             client_ip = request.remote
 
-            # If the response carries x-secret-response and the client
-            # is NOT localhost, strip the body.
             has_secret = False
             for hdr_name, hdr_value in upstream_resp.headers.items():
                 if "x-secret-response" in hdr_name.lower():
@@ -41,7 +39,7 @@ async def proxy_handler(request: web.Request) -> web.StreamResponse:
                     break
 
             if has_secret and client_ip != "127.0.0.1":
-                print('[proxy] Censored body:', resp_body)
+                print('[proxy] Censored content:', resp_body)
                 resp_body = b""
                 resp_headers["Content-Length"] = "0"
 
