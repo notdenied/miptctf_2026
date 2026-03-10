@@ -8,7 +8,7 @@
 
 #define LIMIT 3
 
-void make_order(std::vector<std::string> &drinks)
+void place_order(std::vector<std::string> &drinks)
 {
   std::string drink_order;
   std::cout << "What would you like to order? ";
@@ -35,7 +35,7 @@ void drink(std::vector<std::string> &drinks)
 
     if (drinks_count == LIMIT)
     {
-      std::cout << "Stop! Too much drinking can cause Undefined Behavior.\n";
+      std::cout << "Stop! Too much drinking can cause Undefined Behavior!\n";
       break;
     }
   }
@@ -45,7 +45,7 @@ int main()
 {
   std::vector<std::string> drinks;
 
-  std::cout << "Welcome to the C++ Pub!\n";
+  std::cout << "Welcome to the C++ pUB!\n";
   std::cout << "Enjoy our drinks!\n";
   std::cout << "But be careful with Undefined Behavior!\n";
 
@@ -63,7 +63,7 @@ int main()
     switch (choice)
     {
       case 1:
-        make_order(drinks);
+        place_order(drinks);
         break;
       case 2:
         drink(drinks);
