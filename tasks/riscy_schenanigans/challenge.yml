@@ -2,8 +2,7 @@ name: "riscy_schenanigans"
 author: "senyaa_1"
 category: rev
 description: |
-  выкрали у rtl-верификатора проц, надо всего лишь быстренько отреверсить маленькую crackme-шку под него
-
+  Выкрали у rtl-верификатора проц, надо всего лишь быстренько отреверсить маленькую crackme-шку под него.
 
 attribution: "Author: [senyaa_1](https://t.me/senyaa_1)"
 value: 1 # ctfcli stub
