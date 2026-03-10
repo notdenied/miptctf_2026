@@ -15,8 +15,7 @@ extra:
 type: dynamic
 connection_info: nc 45.12.114.80 45001
 flags:
-    - MIPT{I_pr0m1s3_n3xt_t1m3_1ll_m4k3_3xpl01t4t10n_34s13r_w1th_v0dk4}
+  - MIPT{I_pr0m1s3_n3xt_t1m3_1ll_m4k3_3xpl01t4t10n_34s13r_w1th_v0dk4}
 files:
-    - build/cppub.tar.gz
+  - build/cppub.tar.gz
 state: visible
-version: "0.1"
