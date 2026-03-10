@@ -40,8 +40,8 @@ async def proxy_handler(request: web.Request) -> web.StreamResponse:
 
             if has_secret and client_ip != "127.0.0.1":
                 print('[proxy] Censored content:', resp_body)
-                resp_body = b""
-                resp_headers["Content-Length"] = "0"
+                resp_body = b"no no no mister fish"
+                resp_headers["Content-Length"] = str(len(resp_body))
 
             response = web.Response(
                 status=upstream_resp.status,
