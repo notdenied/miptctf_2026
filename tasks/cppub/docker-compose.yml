@@ -1,0 +1,10 @@
+services:
+  cppub:
+    build: .
+    container_name: cppub-container
+    ports:
+      - 45001:5000
+    privileged: true
+    restart: always
+    environment:
+      - JAIL_TIME=60

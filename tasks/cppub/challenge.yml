@@ -1,0 +1,22 @@
+name: "cppub"
+author: "s41nt0l3xus"
+category: pwn
+description: |
+  Добро пожаловать в наш C++ pUB. Без UB не уйдет никто...
+
+  Welcome to our C++ pUB. No one leaves without UB...
+attribution: "Author: [s41nt0l3xus](https://t.me/s41nt0l3xus)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+type: dynamic
+connection_info: nc 45.12.114.80 45001
+flags:
+    - MIPT{I_pr0m1s3_n3xt_t1m3_1ll_m4k3_3xpl01t4t10n_34s13r_w1th_v0dk4}
+files:
+    - build/cppub.tar.gz
+state: visible
+version: "0.1"
