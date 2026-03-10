@@ -1,0 +1,19 @@
+name: "deceptive_checker"
+author: "senyaa_1"
+category: rev
+description: |
+  Просто бинарник с проверкой строчки, разберешься?
+
+attribution: "Author: [senyaa_1](https://t.me/senyaa_1)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+type: dynamic
+flags:
+  - MIPT{rwx_initarray_jmp}
+files:
+  - public/task
+state: visible
