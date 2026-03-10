@@ -14,4 +14,6 @@
 
 ## Флаг
 
+# TODO: пофиксить флаг в бинаре, там miptctf{...}
+
 `MIPT{rwx_initarray_jmp}`
