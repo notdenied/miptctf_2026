@@ -1,0 +1,20 @@
+name: "riscy_schenanigans"
+author: "senyaa_1"
+category: rev
+description: |
+  выкрали у rtl-верификатора проц, надо всего лишь быстренько отреверсить маленькую crackme-шку под него
+
+
+attribution: "Author: [senyaa_1](https://t.me/senyaa_1)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+type: dynamic
+flags:
+  - mipt{custom_instr_crackme_b51a3}`
+files:
+  - public/task.zip
+state: visible
