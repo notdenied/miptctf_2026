@@ -1,0 +1,24 @@
+name: "bottoms-up"
+author: "s41nt0l3xus"
+category: pwn
+description: |
+  Нашел какую-то странную виртуальную машину... Мой AI друг сказал, что у неё нет дна, а верх запаян. Может попробуете спросить у своего AI друга?
+
+  I found a strange virtual machine... My AI friend said it has no bottom and its top is sealed shut. Maybe try asking your own AI friend?
+attribution: "Author: [s41nt0l3xus](https://t.me/s41nt0l3xus)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+type: dynamic
+connection_info: nc 45.12.114.80 45002
+flags:
+    - MIPT{w0w_n1c3_wr4p4r0und_br0!_https://www.youtube.com/watch?v=7n6QssR3ih0}
+tags:
+    - baby
+files:
+    - build/bottoms-up.tar.gz
+state: visible
+version: "0.1"

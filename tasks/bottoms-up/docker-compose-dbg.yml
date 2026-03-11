@@ -1,0 +1,14 @@
+services:
+  pwn-debug:
+    build:
+      context: .
+      dockerfile: Dockerfile-dbg
+    container_name: pwn-debug
+    ports:
+      - 31337:1337
+      - 31338:1338 
+    restart: always
+    cap_add:
+      - SYS_PTRACE
+    volumes:
+      - .:/app
