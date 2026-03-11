@@ -1,0 +1,11 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ../tasks:/app/tasks:ro
+      - ./logs:/app/logs
+    environment:
+      - TASKS_DIR=/app/tasks
