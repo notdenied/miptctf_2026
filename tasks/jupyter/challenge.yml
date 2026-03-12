@@ -1,0 +1,23 @@
+name: jupyter
+author: a_ponivanov
+category: osint
+description: |
+  Что позволено Юпитеру...
+
+  Найдите координаты этого забычательного места.
+
+  Формат флага: MIPT{00.0000,00.0000}. Координаты следует *округлить*.
+
+attribution: "Author: [a_ponivanov](https://t.me/a_ponivanov)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+type: dynamic
+flags:
+  - MIPT{46.8466,44.3150}
+files:
+  - public/photo.jpg
+state: visible

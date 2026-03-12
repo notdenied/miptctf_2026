@@ -1,0 +1,26 @@
+name: nostalgia
+author: a_ponivanov
+category: osint
+description: |
+  Как хорошо быть в гостях у бабушки. Старая квартира, овеянная историей, неповторимый домашний уют... Вдруг на старом пыльном комоде с антресолями вы видите фотографию. Рядом с ней делит одну полку портрет любимого в семье советского актёра. Может, не случайно?
+
+  По легенде, место на изображении связано с одной кинематографической историей. Но вот незадача — никто уже и не помнит как называется здание, возле которого проходили съёмки. 
+
+  Помогите вспомнить его название, несмотря на потёртости времени.
+
+  Формат флага: MIPT{Nameofbuilding}.
+
+attribution: "Author: [a_ponivanov](https://t.me/a_ponivanov)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+type: dynamic
+flags:
+  - MIPT{Hofburg}
+files:
+  - public/photo1.jpg
+  - public/photo2.jpg
+state: visible
