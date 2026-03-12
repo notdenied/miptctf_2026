@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-SRC_DIR="$CWD/certs"
+SRC_DIR="$PWD/certs"
 DST_DIR="/etc/docker/ssl"
 
 echo "[+] Creating docker ssl directory"
