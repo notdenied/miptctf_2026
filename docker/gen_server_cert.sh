@@ -1,17 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${IP:?IP variable is not set}"
+
 cd certs
 
 mkdir -p server
 
 # серверный ключ + CSR
 openssl genrsa -out server/key.pem 4096
-openssl req -new -key server/key.pem -subj "/CN=93.175.13.200" -out server/server.csr
+openssl req -new -key server/key.pem -subj "/CN=$IP" -out server/server.csr
 
 # файл с расширениями SAN
 cat > server/server-ext.cnf <<EOF
 basicConstraints=CA:FALSE
 keyUsage = digitalSignature, keyEncipherment
 extendedKeyUsage = serverAuth
-subjectAltName = IP:93.175.13.200,DNS:localhost
+subjectAltName = IP:$IP,DNS:localhost
 EOF
 
 # подписать CSR корневым CA, добавив SAN
