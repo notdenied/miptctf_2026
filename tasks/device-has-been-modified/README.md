@@ -1,0 +1,3 @@
+# device has been modified
+
+Описание решения будет...

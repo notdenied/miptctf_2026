@@ -1,0 +1,19 @@
+name: "device-has-been-modified"
+author: "j0hn_d03"
+category: rev
+description: |
+  boot it. break it. make it.
+
+attribution: "Author: [j0hn_d03](https://t.me/gubanovpm)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+type: dynamic
+flags:
+  - MIPT{N0w-y0u-4r3-7Rus7-Z0n3d-9f864dde65a844c1d433592ce7faa2bb}
+files:
+  - public/public.zip
+state: visible
