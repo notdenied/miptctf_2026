@@ -6,6 +6,7 @@ import sqlite3
 import hashlib
 import subprocess
 import threading
+import secrets
 
 from PIL import Image
 
@@ -277,18 +278,25 @@ def public_file(file_id):
 @app.route("/admin")
 @admin_required
 def admin_panel():
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_hex(16)
     db = get_db()
     files = db.execute(
         "SELECT files.*, users.username FROM files "
         "JOIN users ON files.user_id = users.id "
         "ORDER BY files.rowid DESC"
     ).fetchall()
-    return render_template("admin.html", user=current_user(), files=files)
+    return render_template("admin.html", user=current_user(), files=files, csrf_token=session["csrf_token"])
 
 
 @app.route("/admin/compress", methods=["POST"])
 @admin_required
 def admin_compress():
+    csrf_token = (request.form.get("csrf_token") or "").strip()
+    if not csrf_token or csrf_token != session.get("csrf_token"):
+        flash("В доступе отказано: неверный CSRF-токен.", "danger")
+        return redirect(url_for("admin_panel"))
+
     file_id = (request.form.get("file_id") or "").strip()
     quality = (request.form.get("quality") or "").strip()
 

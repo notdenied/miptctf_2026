@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}PhotoDrop — Хранилище фотографий{% endblock %}
+{% block title %}Photo Storage — Хранилище фотографий{% endblock %}
 
 {% block content %}
 <div class="hero">
-    <h1>Добро пожаловать в PhotoDrop</h1>
+    <h1>Добро пожаловать в Photo Storage</h1>
     <p>Загружайте, храните и делитесь своими фотографиями.</p>
     {% if user %}
     <a class="btn" href="{{ url_for('gallery') }}">Моя галерея</a>

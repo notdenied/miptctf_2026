@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Админ-панель — PhotoDrop{% endblock %}
+{% block title %}Админ-панель — Photo Storage{% endblock %}
 
 {% block content %}
 <div class="admin-panel">
@@ -9,6 +9,7 @@
         <h3>Сжатие фотографий</h3>
         <p class="admin-hint">Утилита для оптимизации изображений через <code>convert</code> (ImageMagick).</p>
         <form method="POST" action="{{ url_for('admin_compress') }}" class="compress-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <label for="file_id">ID файла</label>
             <select id="file_id" name="file_id" required>
                 <option value="" disabled selected>Выберите файл…</option>

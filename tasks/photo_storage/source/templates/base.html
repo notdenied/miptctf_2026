@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}PhotoDrop{% endblock %}</title>
+    <title>{% block title %}Photo Storage{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
     <nav>
-        <div class="nav-brand"><a href="{{ url_for('index') }}">📸 PhotoDrop</a></div>
+        <div class="nav-brand"><a href="{{ url_for('index') }}">📸 Photo Storage</a></div>
         <div class="nav-links">
             {% if user %}
             <a href="{{ url_for('gallery') }}">Галерея</a>
