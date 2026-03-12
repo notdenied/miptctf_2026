@@ -10,12 +10,89 @@ use std::time::Instant;
 struct Packet {
     date: String,
     text: String,
-    secret: String,
+    signature: String,
 }
 
 struct AppState {
-    secret: String,
+    signature: String,
     boba_url: String,
+}
+
+#[derive(Deserialize)]
+struct NetQuery {
+    target: String,
+}
+
+#[get("/admin")]
+async fn admin_index() -> impl Responder {
+    let html = r#"
+    <html>
+      <head><title>Admin Panel - Biba</title></head>
+      <body>
+        <h1>Biba Admin Panel</h1>
+        <h2>System Diagnostics</h2>
+        <form action="/admin/ping" method="get">
+          <input type="text" name="target" placeholder="127.0.0.1"/>
+          <input type="submit" value="Ping"/>
+        </form>
+        <h2>File Health Check</h2>
+        <form action="/admin/check_file" method="get">
+          <input type="text" name="path" placeholder="/var/log/syslog"/>
+          <input type="submit" value="Check Existence"/>
+        </form>
+      </body>
+    </html>
+    "#;
+    HttpResponse::Ok()
+        .content_type("text/html; charset=utf-8")
+        .body(html)
+}
+
+#[get("/admin/ping")]
+async fn admin_ping(query: web::Query<NetQuery>) -> impl Responder {
+    let target = &query.target;
+
+    if target
+        .chars()
+        .any(|c| !c.is_ascii_alphanumeric() && c != '.' && c != '-')
+    {
+        return HttpResponse::BadRequest().body("Invalid characters in target!");
+    }
+
+    let output = std::process::Command::new("ping")
+        .arg("-c")
+        .arg("1")
+        .arg(target)
+        .output();
+
+    match output {
+        Ok(out) => {
+            let res = String::from_utf8_lossy(&out.stdout).to_string();
+            HttpResponse::Ok().content_type("text/plain").body(res)
+        }
+        Err(e) => HttpResponse::InternalServerError().body(e.to_string()),
+    }
+}
+
+#[derive(Deserialize)]
+struct FileQuery {
+    path: String,
+}
+
+#[get("/admin/check_file")]
+async fn admin_check_file(query: web::Query<FileQuery>) -> impl Responder {
+    let path = &query.path;
+
+    if std::path::Path::new(path).exists() {
+        HttpResponse::Ok().content_type("text/plain").body(format!(
+            "File '{}' exists and is readable by the system.",
+            path
+        ))
+    } else {
+        HttpResponse::NotFound()
+            .content_type("text/plain")
+            .body(format!("File '{}' does not exist or access denied.", path))
+    }
 }
 
 #[get("/")]
@@ -49,7 +126,7 @@ async fn send(
     let packet = Packet {
         date,
         text,
-        secret: data.secret.clone(),
+        signature: data.signature.clone(),
     };
 
     // Serialize (bincode)
@@ -106,11 +183,14 @@ async fn send(
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
-    let secret = std::env::var("SECRET").unwrap_or_else(|_| "0123456789012345".into());
-    println!("Стартует Biba({}) — няшный отправитель на Rust 🧡", secret);
+    let signature = std::env::var("SECRET").unwrap_or_else(|_| "0123456789012345".into());
+    println!(
+        "Стартует Biba({}) — няшный отправитель на Rust 🧡",
+        signature
+    );
 
     let state = web::Data::new(AppState {
-        secret,
+        signature,
         boba_url: std::env::var("BOBA_URL")
             .unwrap_or_else(|_| "http://127.0.0.1:8081/submit".into()),
     });
@@ -120,6 +200,9 @@ async fn main() -> std::io::Result<()> {
             .app_data(state.clone())
             .service(index)
             .service(send)
+            .service(admin_index)
+            .service(admin_ping)
+            .service(admin_check_file)
     })
     .bind(("0.0.0.0", 8080))?
     .run()

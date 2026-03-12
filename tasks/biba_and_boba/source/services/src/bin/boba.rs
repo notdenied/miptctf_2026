@@ -4,12 +4,14 @@ use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
 use std::io::{Read, Take};
 use std::sync::Mutex;
+use std::time::{SystemTime, UNIX_EPOCH};
+use md5::{Md5, Digest};
 
 #[derive(Serialize, Deserialize)]
 struct Packet {
     date: String,
     text: String,
-    secret: String,
+    signature: String,
 }
 
 struct StoredMessage {
@@ -19,8 +21,72 @@ struct StoredMessage {
 
 struct AppState {
     messages: Mutex<VecDeque<StoredMessage>>,
-    secret: String,
+    signature: String,
     flag: String,
+}
+
+#[derive(Deserialize)]
+struct CreateReportForm {
+    content: String,
+}
+
+#[post("/reports/create")]
+async fn create_report(form: web::Form<CreateReportForm>) -> impl Responder {
+    let start = SystemTime::now();
+    let since_the_epoch = start.duration_since(UNIX_EPOCH).unwrap();
+    let id = format!("report_{}", since_the_epoch.as_millis());
+
+    let path = format!("/tmp/reports/{}.txt", id);
+    let _ = std::fs::create_dir_all("/tmp/reports");
+
+    match std::fs::write(&path, &form.content) {
+        Ok(_) => HttpResponse::Ok().body(format!("Report created! View at /reports?id={}", id)),
+        Err(e) => HttpResponse::InternalServerError().body(e.to_string()),
+    }
+}
+
+#[derive(Deserialize)]
+struct ReportQuery {
+    id: String,
+}
+
+#[get("/reports")]
+async fn get_report(query: web::Query<ReportQuery>) -> impl Responder {
+    let id = &query.id;
+
+    if id.contains("..") || id.contains('/') || id.contains('\\') {
+        return HttpResponse::BadRequest().body("Hacking attempt detected!");
+    }
+
+    let path = format!("/tmp/reports/{}.txt", id);
+    match std::fs::read_to_string(&path) {
+        Ok(content) => HttpResponse::Ok().content_type("text/plain").body(content),
+        Err(_) => HttpResponse::NotFound().body("Report not found"),
+    }
+}
+
+#[get("/debug/flag_checksum")]
+async fn flag_checksum(data: web::Data<AppState>) -> impl Responder {
+    let mut hasher = Md5::new();
+    hasher.update(data.flag.as_bytes());
+    let result = hasher.finalize();
+    HttpResponse::Ok().body(format!("Flag checksum is: {:x}", result))
+}
+
+#[get("/debug/flag_template")]
+async fn flag_template(data: web::Data<AppState>) -> impl Responder {
+    let masked: String = data
+        .flag
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() && c != 'M' && c != 'I' && c != 'P' && c != 'T' {
+                '?'
+            } else {
+                c
+            }
+        })
+        .collect();
+    HttpResponse::Ok().body(format!("Flag looks like: {}", masked))
 }
 
 #[get("/")]
@@ -77,13 +143,13 @@ async fn submit(body: web::Bytes, data: web::Data<AppState>) -> impl Responder {
         return HttpResponse::BadRequest().body("decompress error or too big decompressed");
     }
 
-    // Deserialize
+    // Deserialize (is it safe?)
     let packet: Packet = match bincode::deserialize(&decompressed) {
         Ok(p) => p,
         Err(_) => return HttpResponse::BadRequest().body("deserialize error"),
     };
 
-    let valid = packet.secret == data.secret;
+    let valid = packet.signature == data.signature;
 
     // Save
     {
@@ -108,14 +174,13 @@ async fn submit(body: web::Bytes, data: web::Data<AppState>) -> impl Responder {
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
-    let secret = std::env::var("SECRET").unwrap_or_else(|_| "0123456789012345".into());
-    println!("Стартует Boba({}) — получатель 🦀✨", secret);
+    let signature = std::env::var("SECRET").unwrap_or_else(|_| "0123456789012345".into());
+    println!("Стартует Boba({}) — получатель 🦀✨", signature);
 
     let state = web::Data::new(AppState {
         messages: Mutex::new(VecDeque::new()),
-        secret,
-        flag: std::env::var("FLAG")
-            .unwrap_or_else(|_| "FLAG{blazing_fast_memory_safe_default_flag}".into()),
+        signature,
+        flag: std::env::var("FLAG").unwrap_or_else(|_| "MIPT{default_flag}".into()),
     });
 
     HttpServer::new(move || {
@@ -123,6 +188,10 @@ async fn main() -> std::io::Result<()> {
             .app_data(state.clone())
             .service(index)
             .service(submit)
+            .service(create_report)
+            .service(get_report)
+            .service(flag_checksum)
+            .service(flag_template)
     })
     .bind(("0.0.0.0", 8081))?
     .run()
