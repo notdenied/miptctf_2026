@@ -1,7 +1,7 @@
 services:
-  bottoms-up:
+  bottoms_up:
     build: .
-    container_name: bottoms-up-container
+    container_name: bottoms_up_container
     ports:
       - 45002:5000
     privileged: true

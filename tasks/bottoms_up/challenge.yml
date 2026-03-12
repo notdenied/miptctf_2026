@@ -1,4 +1,4 @@
-name: "bottoms-up"
+name: "bottoms_up"
 author: "s41nt0l3xus"
 category: pwn
 description: |
@@ -19,6 +19,6 @@ flags:
 tags:
     - baby
 files:
-    - build/bottoms-up.tar.gz
+    - build/bottoms_up.tar.gz
 state: visible
 version: "0.1"
