@@ -25,4 +25,5 @@ files:
   - build/source.tar.gz
 
 flags:
-  - MIPT{56343b01}
+  # - MIPT{56343b01}
+  - MIPT{56343b0}
