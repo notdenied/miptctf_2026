@@ -11,7 +11,7 @@ extra:
   function: logarithmic
   initial: 1000
   minimum: 100
-  decay: 50
+  decay: 75
 type: dynamic
 connection_info: nc 45.12.114.80 45001
 flags:
