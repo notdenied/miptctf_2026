@@ -1,0 +1,24 @@
+name: black_box_hunter
+author: Moonlay
+category: ml
+description: Нравятся черные ящики? Засунь туда что-нибудь и получи награду
+
+state: visible
+
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+  docker_image: black_box_hunter:latest
+
+attribution: "Author: [Moonlay](https://t.me/Binahbruh)"
+image: null
+protocol: null
+host: null
+
+files:
+  - build/source.tar.gz
+
+flags:
+  - MIPT{hunter_aboba_brut_sosiski_y5g16_t}
