@@ -1,37 +1,22 @@
-#!/bin/bash
+# 1. Сборка артефактов (через Docker для консистентности окружения)
+echo "Generating black box artifacts via Docker..."
+rm -rf build && mkdir -p build
 
-echo "=========================================="
-echo "🔧 Сборка CTF контейнера"
-echo "=========================================="
+# Запускаем генерацию в контейнере с тем же питоном
+docker run --rm -v "$(pwd)/source/only_org:/app" -w /app python:3.12-slim bash -c "pip install numpy && python3 create_black_box.py && python3 compile_core.py"
 
-docker build -t black_box_hunter:latest .
+# Переносим результат в build/
+cp source/only_org/black_box.pkl build/
+cp source/only_org/black_box_core.pyc build/
+cp source/only_org/secret_params.json build/
+# baseline.py может не быть
+[ -f source/participant/baseline.py ] && cp source/participant/baseline.py build/
 
-echo ""
-echo "=========================================="
-echo "📦 Извлечение архива для участников"
-echo "=========================================="
+# 2. Создание архива для участников
+echo "Creating participant archive..."
+tar -czf build/source.tar.gz -C build black_box.pkl black_box_core.pyc $([ -f build/baseline.py ] && echo "baseline.py")
 
-docker create --name temp_ctf black_box_hunter:latest
+echo "✅ Artifacts generated in source/only_org/ and copied to build/"
+echo "✅ Participant archive created: build/source.tar.gz"
 
-docker cp temp_ctf:/app/build/source.tar.gz ./source.tar.gz
-
-docker rm temp_ctf
-
-echo "✅ Архив создан: source.tar.gz"
-echo ""
-echo "📁 Содержимое архива (проверяем, что сервера НЕТ):"
-tar -tzf source.tar.gz
-
-echo ""
-echo "=========================================="
-echo "🚀 ЗАПУСК СЕРВЕРА (только у организатора)"
-echo "=========================================="
-echo "Сервер будет доступен по адресу: http://ВАШ_IP:5000"
-echo "Участники будут отправлять решения сюда"
-echo ""
-echo "📤 Отдайте файл source.tar.gz участникам"
-echo ""
-
-mkdir -p submissions
-
-docker run -p 5000:5000 -v $(pwd)/submissions:/app/uploads black_box_hunter:latest
+echo "🚀 DONE"

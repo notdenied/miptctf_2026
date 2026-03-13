@@ -1,9 +1,12 @@
 name: black_box_hunter
 author: Moonlay
-category: ml
-description: Нравятся черные ящики? Засунь туда что-нибудь и получи награду
+category: misc
+description: Нравятся черные ящики? Засунь туда что-нибудь и получи награду.
 
 state: visible
+
+type: docker_dynamic
+value: 1 # ctfcli stub, do not remove
 
 extra:
   function: logarithmic

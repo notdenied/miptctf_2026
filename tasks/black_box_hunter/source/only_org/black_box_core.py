@@ -18,7 +18,7 @@ def black_box_core(params, hidden_state):
     result = 10.0 * np.exp(-0.5 * weighted)
     
     # Шум (детерминированный)
-    rng = np.random.RandomState(seed + call_count + 1000)
+    rng = np.random.RandomState((seed + call_count + 1000) % (2**32))
     noisy = result + rng.normal(0, noise_level)
     
     call_count += 1
