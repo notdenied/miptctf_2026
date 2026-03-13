@@ -13,6 +13,7 @@ fi
 TMP_DIR="$(mktemp -d /tmp/source_copy.XXXXXX)"
 
 echo "[*] Copying $SRC_DIR to $TMP_DIR"
+rm -rf source/target source/Cargo.lock || true
 cp -r "$SRC_DIR" "$TMP_DIR/"
 
 TARGET_DIR="$TMP_DIR/$(basename "$SRC_DIR")"
