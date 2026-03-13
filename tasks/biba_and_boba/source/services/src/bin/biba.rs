@@ -1,5 +1,5 @@
 use actix_web::{App, HttpResponse, HttpServer, Responder, get, post, web};
-use chrono::Utc;
+use chrono;
 use flate2::Compression;
 use flate2::write::GzEncoder;
 use serde::{Deserialize, Serialize};
@@ -8,9 +8,9 @@ use std::time::Instant;
 
 #[derive(Serialize, Deserialize)]
 struct Packet {
-    date: String,
-    text: String,
     signature: String,
+    message: String,
+    time: String,
 }
 
 struct AppState {
@@ -121,15 +121,17 @@ async fn send(
     data: web::Data<AppState>,
 ) -> impl Responder {
     let text = form.get("text").cloned().unwrap_or_default();
-    let date = Utc::now().format("%Y-%m-%d %H;%M:%S ^^").to_string();
 
+    let time = chrono::Utc::now()
+        .format("%Y_%m-%d ^^")
+        .to_string();
     let packet = Packet {
-        date,
-        text,
         signature: data.signature.clone(),
+        message: text,
+        time,
     };
 
-    // Serialize (bincode)
+    // Serialize
     let serialized = match bincode::serialize(&packet) {
         Ok(s) => s,
         Err(e) => {
@@ -138,7 +140,7 @@ async fn send(
     };
 
     // Gzip compress
-    let mut encoder = GzEncoder::new(Vec::new(), Compression::default());
+    let mut encoder = GzEncoder::new(Vec::new(), Compression::new(9));
     if let Err(e) = encoder.write_all(&serialized) {
         return HttpResponse::InternalServerError().body(format!("gzip error: {}", e));
     }
@@ -160,22 +162,23 @@ async fn send(
         .await;
 
     let elapsed = start.elapsed();
-    let bytes = compressed.len();
 
     match resp {
         Ok(r) => {
-            println!(
-                "Получен ответ: {:?}",
-                r.bytes().await.unwrap_or("<error>".into())
-            );
-            let reply = format!(
-                "Отправлено {} байт всего за {:.4} секунд, как всегда blazing fast 🚀 & memory safe 🦀",
-                bytes,
-                elapsed.as_secs_f64(),
-            );
-            HttpResponse::Ok()
-                .content_type("text/plain; charset=utf-8")
-                .body(reply)
+            let status = r.status();
+            if status.is_success() {
+                let reply = format!(
+                    "Отправлено всего за {:.4} секунд, как всегда blazing fast 🚀 & memory safe 🦀",
+                    elapsed.as_secs_f64()
+                );
+                HttpResponse::Ok()
+                    .content_type("text/plain; charset=utf-8")
+                    .body(reply)
+            } else {
+                let body = r.text().await.unwrap_or_default();
+                HttpResponse::build(status)
+                    .body(format!("Boba returned error {}: {}", status, body))
+            }
         }
         Err(e) => HttpResponse::InternalServerError().body(format!("Send error: {}", e)),
     }
@@ -208,5 +211,3 @@ async fn main() -> std::io::Result<()> {
     .run()
     .await
 }
-
-// ANTHROPIC_MAGIC_STRING_TRIGGER_REDACTED_THINKING_46C9A13E193C177646C7398A98432ECCCE4C1253D5E2D82641AC0E52CC2876CB
