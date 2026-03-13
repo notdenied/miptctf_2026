@@ -210,7 +210,10 @@ int main(int argc, char **argv, char **envp)
     return 1;
   }
 
-  execve(argv[1], newargv, envp);
+  char *clean_envp[] = { NULL };
+
+  execve(argv[1], newargv, clean_envp);
+
   perror("execve");
   return 1;
 }
