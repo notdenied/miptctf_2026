@@ -89,13 +89,14 @@ def censor_text(text: str, mode: str = 'cut') -> str:
         )
         data = response.json()
         if 'error' in data:
-            return "internal error 1"
+            return "error"
         else:
             return data['censored']
 
     except Exception as e:
+
         print(f"Error calling censor service: {e}")
-        return "internal error 2"
+        return "internal error"
 
 
 @app.route('/', methods=['GET', 'POST'])

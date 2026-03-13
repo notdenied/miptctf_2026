@@ -25,7 +25,7 @@ def censor():
         return jsonify({'error': 'Parameter "text" is required'}), 400
 
     if mode not in ['cut', 'replace']:
-        return jsonify({'error': 'Parameter "mode" must be "cut" or "replace"'}), 400
+        return jsonify({'error': f'Parameter "mode" must be "cut" or "replace", got: {mode}'}), 400
 
     censored = censor_text(text, mode)
 
