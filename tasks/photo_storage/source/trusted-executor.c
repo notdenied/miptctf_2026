@@ -144,7 +144,7 @@ static int verify(EVP_PKEY *pkey,
   return ok;
 }
 
-int main(int argc, char **argv, char **envp)
+int main(int argc, char **argv)
 {
   unsigned char *file_data;
   unsigned char *sig_data;
