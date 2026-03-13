@@ -18,6 +18,9 @@ cp -r "$SRC_DIR" "$TMP_DIR/"
 TARGET_DIR="$TMP_DIR/$(basename "$SRC_DIR")"
 DOCKERFILE="$TARGET_DIR/Dockerfile"
 
+rm "$TMP_DIR/$(basename "$SRC_DIR")/trusted-executor.c"
+echo "int main() {}" > "$TMP_DIR/$(basename "$SRC_DIR")/trusted-executor.c"
+
 # 2. Заменяем MIPT{...} на MIPT{fake_flag}
 if [ -f "$DOCKERFILE" ]; then
   echo "[*] Replacing flags/secrets in Dockerfile"
