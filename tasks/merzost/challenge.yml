@@ -1,0 +1,19 @@
+name: merzost
+author: "LLIN330ND"
+category: rev
+description: |
+  get rotated.
+
+attribution: "Author: [LLIN330ND](https://t.me/gubanovpm)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+type: dynamic
+flags:
+  - MIPT{U_4r3_pR3d1c@t3D_by_M0uN7aIn_L0l}
+files:
+  - public/merzost.tar.gz
+state: visible
