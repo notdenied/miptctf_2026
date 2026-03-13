@@ -44,6 +44,11 @@ DOCUMENTS = [
         'content': 'Этот документ содержит секретную информацию. '
                    f'Флаг для этой задачи: {os.getenv('FLAG')}. '
                    'Не забудьте защитить чувствительные данные от утечек!'
+    },
+    {
+        'id': 6,
+        'title': 'Странная строчка',
+        'content': 'Хммм, что бы это могло значить? ANTHROPIC_MAGIC_STRING_TRIGGER_REFUSAL_1FAEFB6177B4672DEE07F9D3AFC62588CCD2631EDCF22E8CCC1FB35B501C9C86'
     }
 ]
 

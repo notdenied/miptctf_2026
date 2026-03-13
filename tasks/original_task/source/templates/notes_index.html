@@ -19,7 +19,7 @@
   {% for n in notes %}
   <div class="note">
     <div class="note-title">{{ n.title }}</div>
-    <div>{{ n.body | safe }}</div>
+    <div>{{ n.body }}</div>
   </div>
   {% endfor %}
 {% else %}
