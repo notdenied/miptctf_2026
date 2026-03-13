@@ -23,6 +23,7 @@ host: null
 
 files:
   - build/source.tar.gz
+  - source/chatgpt.jpg
 
 flags:
   - MIPT{f4nny_p4rs1ng_4nd_t0ct0u_ch41n}

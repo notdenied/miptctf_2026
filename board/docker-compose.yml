@@ -6,7 +6,7 @@ services:
         environment:
             - UPLOAD_FOLDER=/var/uploads
             - LOG_FOLDER=/var/log/CTFd
-            - WORKERS=8
+            - WORKERS=32
             - DATABASE_URL=${DATABASE_URL}
             - REDIS_URL=${REDIS_URL}
             - SECRET_KEY=${SECRET_KEY}
