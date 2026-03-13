@@ -4,8 +4,6 @@ category: web
 description: |
   Это что, **очередное** приложение для заметок?
 
-  Если нужно, получить и настроить свой домен можно тут: [https://desec.io](https://desec.io)
-
 state: visible
 
 type: docker_dynamic
@@ -23,8 +21,8 @@ image: null
 protocol: null
 host: null
 
-files:
-  - build/source.tar.gz
+# files:
+#   - build/source.tar.gz
 
 flags:
   - MIPT{n3w_dnS_f3at4r3s_enj013r}

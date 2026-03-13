@@ -8,10 +8,16 @@
 </head>
 <body>
   <header>
-    <div><strong>Notes</strong></div>
+    <div><strong>Notes ({{ "PROD" if is_prod else "DEV" }})</strong></div>
     <nav class="small">
       <a href="{{ url_for('notes_index') }}">Заметки</a>
       <a href="{{ url_for('feedback') }}">Обратная связь</a>
+      <a href="{{ url_for('admin_index') }}" style="color: #ff5555;">[ADMIN]</a>
+      {% if request.path.startswith('/admin') %}
+        | <a href="{{ url_for('admin_users') }}">Пользователи</a>
+        | <a href="{{ url_for('admin_system') }}">Система</a>
+        | <a href="{{ url_for('get_flag') }}">🚩 Флаг</a>
+      {% endif %}
     </nav>
   </header>
   <main>

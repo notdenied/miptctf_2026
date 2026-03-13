@@ -21,8 +21,8 @@ image: null
 protocol: null
 host: null
 
-files:
-  - build/source.tar.gz
+# files:
+#   - build/source.tar.gz
 
 flags:
   # - MIPT{56343b01}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Пользователи — Админ{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+  <h2>Пользователи ({{ "PROD" if is_prod else "DEV" }})</h2>
+
+  <h3>Список зарегистрированных пользователей</h3>
+  <ul>
+    {% for u in users %}
+    <li>{{ u }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

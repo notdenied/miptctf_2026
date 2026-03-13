@@ -1,6 +1,5 @@
 import os
 import posixpath
-import threading
 
 from urllib.parse import urlparse, urlunparse, urlencode, parse_qsl
 
@@ -15,18 +14,22 @@ from flask import (
 from playwright.sync_api import sync_playwright
 
 
+IS_PROD = os.environ.get("IS_PROD", "false").lower() == "true"
 FLAG = os.environ.get("FLAG", "MIPT{test_flag}")
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret")
 
-# -----------------------------
-
-notes_app = Flask(__name__)
-notes_app.secret_key = SECRET_KEY
+app = Flask(__name__)
+app.secret_key = SECRET_KEY
 
 NOTES = []
 
 
-@notes_app.route("/", methods=["GET", "POST"])
+@app.context_processor
+def inject_globals():
+    return {"is_prod": IS_PROD}
+
+
+@app.route("/", methods=["GET", "POST"])
 def notes_index():
     error = None
     if request.method == "POST":
@@ -43,7 +46,6 @@ def notes_index():
 
 def _visit_with_bot(url: str) -> str:
     parsed = urlparse(url)
-
     scheme = parsed.scheme.lower()
     if scheme not in {'http', 'https'} and parsed.port not in {443, 4443, None}:
         raise ValueError("only http/https on port 443/4443 is allowed")
@@ -58,12 +60,12 @@ def _visit_with_bot(url: str) -> str:
         path += '/'
 
     query = urlencode(sorted(parse_qsl(parsed.query)), doseq=True)
-
     netloc = host
     if port:
         netloc += f":{port}"
 
     url = urlunparse((scheme, netloc, path, '', query, ''))
+    print(f'visiting {url}...')
 
     with sync_playwright() as p:
         browser = p.firefox.launch(
@@ -79,17 +81,20 @@ def _visit_with_bot(url: str) -> str:
         content = page.content()
         page_url = page.url
         if urlparse(page_url).port not in {443, 4443, None}:
-            return 'hack attempt detected!1'
+            return 'hack attempt detected (wrong port)!1'
         browser.close()
 
     return content
 
 
-@notes_app.route("/feedback", methods=["GET", "POST"])
+@app.route("/feedback", methods=["GET", "POST"])
 def feedback():
+    if IS_PROD:
+        error = "Бот временно недоступен на проде!"
+        return render_template("feedback.html", error=error, result_html="")
+
     error = None
     result_html = None
-
     if request.method == "POST":
         target = (request.form.get("url") or "").strip()
         if not target:
@@ -100,14 +105,10 @@ def feedback():
             except Exception as e:
                 error = f"Ошибка при посещении URL ботом: {e}"
 
-    return render_template(
-        "feedback.html",
-        error=error,
-        result_html=result_html,
-    )
+    return render_template("feedback.html", error=error, result_html=result_html)
 
 
-@notes_app.route("/feedback/api", methods=["POST"])
+@app.route("/feedback/api", methods=["POST"])
 def feedback_api():
     data = request.get_json(silent=True) or {}
     target = (data.get("url") or "").strip()
@@ -122,48 +123,60 @@ def feedback_api():
     return jsonify({"ok": True, "html": content})
 
 
-# -----------------------------
+# --- Admin Section ---
 
 
-admin_app = Flask(__name__)
+def admin_required(f):
+    from functools import wraps
+
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        remote = request.headers.get('X-Forwarded-For', '')
+        if remote != "127.0.0.1" and IS_PROD:
+            return "Access denied", 403
+        return f(*args, **kwargs)
+    return decorated_function
 
 
-@admin_app.before_request
-def admin_ip_check():
-    remote = request.headers.get('X-Forwarded-For', '')
-    if remote != "127.0.0.1":
-        return (
-            "<h1>Access denied</h1><p>Админка доступна только с 127.0.0.1.</p>",
-            403,
-            {"Content-Type": "text/html; charset=utf-8"},
-        )
-
-
-@admin_app.route("/")
+@app.route("/admin")
+@admin_required
 def admin_index():
-    return "<h1>Admin panel</h1><a href='/getflag'>Получить флаг</a>"
+    return render_template("admin_index.html")
 
 
-@admin_app.route("/get_flag", methods=["GET", "POST"])
+@app.route("/admin/users")
+@admin_required
+def admin_users():
+    users = ["admin", "moderator", "bot", "guest"]
+    return render_template("admin_users.html", users=users)
+
+
+@app.route("/admin/system")
+@admin_required
+def admin_system():
+    import psutil
+    import platform
+    health = {
+        "cpu": psutil.cpu_percent(),
+        "memory": psutil.virtual_memory().percent,
+        "os": platform.system(),
+        "uptime": "146%"
+    }
+    return render_template("admin_system.html", health=health)
+
+
+@app.route("/admin/flag", methods=["GET", "POST"])
+@admin_required
 def get_flag():
+    if not IS_PROD:
+        return "Флаг доступен только в Prod-окружении!", 403
+
     if request.method == 'GET':
-        return 'send a post to get the flag'
+        return 'Используйте POST'
 
     return FLAG
 
 
-# -----------------------------
-
-
-def run_notes():
-    notes_app.run(host="0.0.0.0", port=8000, threaded=True)  # nginx 443
-
-
-def run_admin():
-    admin_app.run(host="0.0.0.0", port=8001, threaded=True)  # nginx 1337
-
-
 if __name__ == "__main__":
-    t = threading.Thread(target=run_notes, daemon=True)
-    t.start()
-    run_admin()
+    port = int(os.environ.get("APP_PORT", 8000))
+    app.run(host="0.0.0.0", port=port, threaded=True)

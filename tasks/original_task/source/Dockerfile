@@ -25,7 +25,7 @@ ENV SECRET_KEY="SECRET_KEY{dnsconfusion-secret-y4u-c4nt-predict-it!!}"
 
 WORKDIR /home/app
 
-COPY app.py requirements.txt nginx.conf /home/app/
+COPY app.py requirements.txt nginx.conf entrypoint.sh /home/app/
 COPY templates/ /home/app/templates/
 COPY static/ /home/app/static/
 
@@ -44,4 +44,4 @@ RUN apt-get update && \
 
 RUN chown -R app:app /etc/nginx/certs
 
-CMD ["/bin/sh", "-lc", "nginx && su app -c 'python3 app.py'"]
+CMD ["/home/app/entrypoint.sh"]

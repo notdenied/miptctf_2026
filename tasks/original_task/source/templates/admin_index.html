@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Админка ({{ "PROD" if is_prod else "DEV" }}){% endblock %}
+
+{% block content %}
+<div class="admin-container">
+  <h1>Админ-панель ({{ "PROD" if is_prod else "DEV" }})</h1>
+
+  <hr>
+
+  <h2>Добро пожаловать, администратор!</h2>
+  <p>Выберите раздел для управления сервером.</p>
+</div>
+{% endblock %}

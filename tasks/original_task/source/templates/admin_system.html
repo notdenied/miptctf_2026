@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Система — Админ{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+  <h2>Состояние системы ({{ "PROD" if is_prod else "DEV" }})</h2>
+
+  <ul class="health-info">
+    <li><strong>CPU:</strong> {{ health.cpu }}%</li>
+    <li><strong>Memory:</strong> {{ health.memory }}%</li>
+    <li><strong>OS:</strong> {{ health.os }}</li>
+    <li><strong>Uptime:</strong> {{ health.uptime }}</li>
+  </ul>
+</div>
+{% endblock %}
