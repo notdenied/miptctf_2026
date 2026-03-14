@@ -3,9 +3,6 @@ import os
 flag = b""
 m = int.from_bytes(flag + os.urandom(112-len(flag)), 'big')
 
-y = random_prime(2**20)
-
-arr = []
 for i in range(2):
     n = random_prime(2^512) * random_prime(2^512)
     assert m < n
