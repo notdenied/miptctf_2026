@@ -35,13 +35,16 @@ cd $TASKDIR
 rm -rf ./build/
 mkdir -p ./build/
 
+
 mkdir $TASKNAME
 cp -r $PWN_HANDOUT $TASKNAME/
+gunzip -c js.gz > $TASKNAME/js
 find $TASKNAME/ -type f -print0 | xargs -0 sed -i 's/MIPT{.*}/MIPT{REDACTED}/g'
 tar -caf ./build/$TASKNAME.tar.gz $TASKNAME/
 rm -rf $TASKNAME
 
 mkdir $TASKNAME
 cp -r $PWN_DEPLOY $TASKNAME/
+gunzip -c js.gz > $TASKNAME/js
 tar -caf ./build/$TASKNAME-deploy.tar.gz $TASKNAME/
 rm -rf $TASKNAME
