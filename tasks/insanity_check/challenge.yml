@@ -1,0 +1,20 @@
+# Required settings
+
+name: insanity_check
+author: d3n13d
+category: other
+description: |
+  nooooo u cant just hack me!1!
+
+value: 1
+type: standard
+
+attribution: "Author: [d3n13d](https://t.me/notdenied)"
+image: null
+protocol: null
+host: null
+
+# Optional settings
+
+flags:
+  - MIPT{1ns4n1ty_ch3ck_p4$$3d_403375766e768f29e824dd840949308f}
