@@ -1,0 +1,127 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+}
+
+nav {
+  background: #16213e;
+  padding: 14px 32px;
+  display: flex;
+  gap: 24px;
+  border-bottom: 2px solid #0f3460;
+}
+
+nav a {
+  color: #e94560;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  margin-bottom: 24px;
+  color: #e94560;
+}
+
+h2 {
+  margin-top: 32px;
+  margin-bottom: 12px;
+  color: #53d8fb;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.task-form input[type="text"],
+.task-form input[type="password"],
+.task-form input[type="url"],
+.task-form textarea {
+  padding: 10px;
+  border: 1px solid #0f3460;
+  border-radius: 6px;
+  background: #16213e;
+  color: #eee;
+  font-size: 1rem;
+}
+
+.task-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.task-form button {
+  padding: 10px 18px;
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.task-form button:hover {
+  background: #c73652;
+}
+
+.task-list {
+  list-style: none;
+}
+
+.task-list li {
+  padding: 12px 16px;
+  background: #16213e;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border-left: 4px solid #e94560;
+}
+
+.task-list li a {
+  color: #eee;
+  text-decoration: none;
+}
+
+.task-list li a:hover {
+  text-decoration: underline;
+}
+
+.badge {
+  margin-left: 8px;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 24px;
+  color: #53d8fb;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+label {
+  color: #aaa;
+}
