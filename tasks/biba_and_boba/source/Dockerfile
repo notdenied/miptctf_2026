@@ -40,7 +40,7 @@ COPY --from=builder /app/target/release/boba /usr/local/bin/boba
 
 EXPOSE 8080 8081
 
-ENV FLAG="MIPT{y3t_an0th3r_s1d3_ch4nn3l_915d74cd2e}"
+ENV FLAG="MIPT{y3t_an0th3r_s1d3_ch4nn3l_915d74cd2e_6aaf77386cafd6a1687f0ed972cc48c0}"
 
 # Немного магии ✨
 CMD sh -c 'export SECRET=SECRET$(cat /dev/urandom | tr -dc "0-9" | head -c10) && echo "Generated secret: $SECRET" && (biba & boba & wait)'

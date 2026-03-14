@@ -25,4 +25,4 @@ host: null
 #   - build/source.tar.gz
 
 flags:
-  - MIPT{17b0771}
+  - MIPT{a9cf7d0}

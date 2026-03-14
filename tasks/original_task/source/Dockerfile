@@ -20,7 +20,7 @@ RUN python3 -m pip config set global.break-system-packages true
 
 EXPOSE 443 1337
 
-ENV FLAG="MIPT{n3w_dnS_f3at4r3s_enj013r}"
+ENV FLAG="MIPT{n3w_dnS_f3at4r3s_enj013r_ae8ec3c34bfda82}"
 ENV SECRET_KEY="SECRET_KEY{dnsconfusion-secret-y4u-c4nt-predict-it!!}"
 
 WORKDIR /home/app
