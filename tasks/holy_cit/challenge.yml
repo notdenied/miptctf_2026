@@ -1,0 +1,21 @@
+name: "holy_cit"
+author: "s41nt0l3xus"
+category: pwn
+description: |
+  Наконец-то CRUD без единого бага! Я бы даже сказал Священный CRUD! Погодите ка... Какого x...
+
+  Finally, a CRUD without a single bug! I’d even call it the Holy CRUD! Wait a second... HOLY SH...
+attribution: "Author: [s41nt0l3xus](https://t.me/s41nt0l3xus)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 75
+type: dynamic
+connection_info: nc pwn.miptctf.ru 45004
+flags:
+  - MIPT{t3ll_3v3ry0n3_th4t_4t_MIPT_CTF_th3r3_w4s_0day_pwn_str41ght_fr0m_God_h1ms3lf!}
+files:
+  - build/holy_cit.tar.gz
+state: visible

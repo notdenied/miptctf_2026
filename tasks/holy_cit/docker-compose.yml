@@ -1,0 +1,10 @@
+services:
+  holy_cit:
+    build: .
+    container_name: holy_cit-container
+    ports:
+      - 45004:5000
+    privileged: true
+    restart: always
+    environment:
+      - JAIL_TIME=300

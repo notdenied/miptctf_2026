@@ -1,0 +1,7 @@
+FROM ubuntu@sha256:fdb6c9ceb1293dcb0b7eda5df195b15303b01857d7b10f98489e7691d20aa2a1
+
+RUN apt update && apt install -y gdbserver socat && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+CMD ["socat", "tcp-l:1337,fork,reuseaddr", "system:'/app/run.sh 2>&1'"]
