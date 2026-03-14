@@ -625,6 +625,39 @@ img {
   font-size: .85rem;
 }
 
+.partner-socials {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-card);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.partner-socials p {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.social-links a:hover {
+  color: #fff;
+}
+
 .cta-section {
   text-align: center;
   padding: 3rem 2rem;
