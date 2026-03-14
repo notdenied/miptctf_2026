@@ -12,10 +12,10 @@ extra:
   function: logarithmic
   initial: 1000
   minimum: 100
-  decay: 100
+  decay: 80
 type: dynamic
 flags:
-  - mipt{custom_instr_crackme_b51a3}`
+  - mipt{custom_instr_crackme_b51a3}
 # files:
 #   - public/task.zip
 state: visible

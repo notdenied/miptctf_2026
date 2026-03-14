@@ -14,7 +14,7 @@ extra:
   function: logarithmic
   initial: 1000
   minimum: 100
-  decay: 100
+  decay: 80
 type: dynamic
 flags:
   - MIPT{46.8466,44.3150}
