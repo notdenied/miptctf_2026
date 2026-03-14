@@ -4,10 +4,4 @@ services:
     container_name: babbaboon-container
     ports:
       - 45003:5000
-    privileged: true
     restart: always
-    environment:
-      - JAIL_TIME=60
-      - JAIL_TMP_SIZE=16M
-      - JAIL_PIDS=10
-      - JAIL_MEM=64M
