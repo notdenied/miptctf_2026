@@ -18,17 +18,17 @@ for dir in */; do
   echo "[*] Processing task: $name"
   echo "========================================"
 
-  # 1️⃣ Run build.sh if exists
-  if [ -f "$dir/build.sh" ]; then
-    echo "[*] Running build.sh for $name"
-    (
-      cd "$dir"
-      chmod +x build.sh
-      ./build.sh
-    )
-  else
-    echo "[*] No build.sh found"
-  fi
+  # # 1️⃣ Run build.sh if exists
+  # if [ -f "$dir/build.sh" ]; then
+  #   echo "[*] Running build.sh for $name"
+  #   (
+  #     cd "$dir"
+  #     chmod +x build.sh
+  #     ./build.sh
+  #   )
+  # else
+  #   echo "[*] No build.sh found"
+  # fi
 
   # 2️⃣ Add challenge (safe even if already added)
   echo "[*] Adding challenge"

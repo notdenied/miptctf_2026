@@ -2,6 +2,8 @@ name: device_has_been_modified
 author: "j0hn_d03"
 category: rev
 description: |
+  Attachment: https://disk.360.yandex.ru/d/tWaPfSA5F0F4kQ
+
   boot it. break it. make it.
 
 attribution: "Author: [j0hn_d03](https://t.me/gubanovpm)"
@@ -14,6 +16,6 @@ extra:
 type: dynamic
 flags:
   - MIPT{N0w-y0u-4r3-7Rus7-Z0n3d-9f864dde65a844c1d433592ce7faa2bb}
-files:
-  - public/public.zip
+# files:
+#   - public/public.zip
 state: visible

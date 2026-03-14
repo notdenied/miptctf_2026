@@ -2,6 +2,8 @@ name: "riscy_schenanigans"
 author: "senyaa_1"
 category: rev
 description: |
+  Attachment: https://disk.360.yandex.ru/d/pUWwoVRTiwaZ5w
+
   Выкрали у rtl-верификатора проц, надо всего лишь быстренько отреверсить маленькую crackme-шку под него.
 
 attribution: "Author: [senyaa_1](https://t.me/senyaa_1)"
@@ -14,6 +16,6 @@ extra:
 type: dynamic
 flags:
   - mipt{custom_instr_crackme_b51a3}`
-files:
-  - public/task.zip
+# files:
+#   - public/task.zip
 state: visible
