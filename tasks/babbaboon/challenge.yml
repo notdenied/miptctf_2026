@@ -1,0 +1,21 @@
+name: "babbaboon"
+author: "s41nt0l3xus"
+category: pwn
+description: |
+  Попросил своего ИИ друга научить обезьяну объединять бананы. Как думаете, что из этого вышло?
+
+  I asked my AI friend to teach a monkey how to merge bananas. What do you think happened next?
+attribution: "Author: [s41nt0l3xus](https://t.me/s41nt0l3xus)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+type: dynamic
+connection_info: nc pwn.miptctf.ru 45003
+flags:
+  - MIPT{wh0_l3t_th3_babbaboon_m3rg3_4_b4n4n4_1nt0_1ts3lf?!?}
+#files:
+  #- build/babbaboon.tar.gz
+state: visible

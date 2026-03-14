@@ -1,0 +1,168 @@
+From d628b9a164bd7478e9fb4895fd63e5488c713d04 Mon Sep 17 00:00:00 2001
+From: s41nt0l3xus <REDACTED>
+Date: Sat, 14 Mar 2026 04:02:07 +0300
+Subject: [PATCH] babbaboon
+
+---
+ js/src/shell/js.cpp             |  6 +++
+ js/src/vm/ArrayBufferObject.cpp | 74 +++++++++++++++++++++++++++++++++
+ js/src/vm/ArrayBufferObject.h   |  3 ++
+ 3 files changed, 83 insertions(+)
+
+diff --git a/js/src/shell/js.cpp b/js/src/shell/js.cpp
+index 989b2720e9a3..e67af5ed496c 100644
+--- a/js/src/shell/js.cpp
++++ b/js/src/shell/js.cpp
+@@ -11786,6 +11786,7 @@ static JSObject* NewGlobalObject(JSContext* cx, JS::RealmOptions& options,
+                  "having its [[Prototype]] be immutable");
+     }
+ 
++#if 0
+ #ifdef JS_HAS_CTYPES
+     if (!fuzzingSafe && !JS::InitCTypesClass(cx, glob)) {
+       return nullptr;
+@@ -11813,16 +11814,20 @@ static JSObject* NewGlobalObject(JSContext* cx, JS::RealmOptions& options,
+     if (!JS_DefineProperties(cx, glob, TestingProperties)) {
+       return nullptr;
+     }
++#endif
+ 
+     if (!fuzzingSafe) {
++#if 0
+       if (!JS_DefineFunctionsWithHelp(cx, glob, fuzzing_unsafe_functions)) {
+         return nullptr;
+       }
++#endif
+       if (!DefineConsole(cx, glob)) {
+         return nullptr;
+       }
+     }
+ 
++#if 0
+     if (!DefineOS(cx, glob, fuzzingSafe, &gOutFile, &gErrFile)) {
+       return nullptr;
+     }
+@@ -11861,6 +11866,7 @@ static JSObject* NewGlobalObject(JSContext* cx, JS::RealmOptions& options,
+         return nullptr;
+       }
+     }
++#endif
+ 
+     /* Initialize FakeDOMObject. */
+     static const js::DOMCallbacks DOMcallbacks = {InstanceClassHasProtoAtDepth,
+diff --git a/js/src/vm/ArrayBufferObject.cpp b/js/src/vm/ArrayBufferObject.cpp
+index dfee53935ddd..edbce2506e16 100644
+--- a/js/src/vm/ArrayBufferObject.cpp
++++ b/js/src/vm/ArrayBufferObject.cpp
+@@ -340,6 +340,7 @@ static const JSFunctionSpec arraybuffer_proto_functions[] = {
+     JS_FN("transfer", ArrayBufferObject::transfer, 0, 0),
+     JS_FN("transferToFixedLength", ArrayBufferObject::transferToFixedLength, 0,
+           0),
++    JS_FN("merge", ArrayBufferObject::merge, 1, 0),
+ #ifdef NIGHTLY_BUILD
+     JS_FN("transferToImmutable", ArrayBufferObject::transferToImmutable, 0, 0),
+ #endif
+@@ -730,6 +731,79 @@ bool ArrayBufferObject::transferToFixedLength(JSContext* cx, unsigned argc,
+                                                                         args);
+ }
+ 
++bool ArrayBufferObject::mergeImpl(JSContext* cx, const CallArgs& args) {
++  MOZ_ASSERT(IsResizableArrayBuffer(args.thisv()));
++
++  Rooted<ResizableArrayBufferObject*> obj(
++      cx, &args.thisv().toObject().as<ResizableArrayBufferObject>());
++
++  if (!args.get(0).isObject() ||
++      !args.get(0).toObject().is<ArrayBufferObject>()) {
++    JS_ReportErrorNumberASCII(cx, GetErrorMessage, nullptr,
++                              JSMSG_OBJECT_REQUIRED, "ArrayBuffer");
++    return false;
++  }
++
++  Rooted<ArrayBufferObject*> other(
++      cx, &args.get(0).toObject().as<ArrayBufferObject>());
++
++  if (obj->isDetached() || other->isDetached()) {
++    JS_ReportErrorNumberASCII(cx, GetErrorMessage, nullptr,
++                              JSMSG_TYPED_ARRAY_DETACHED);
++    return false;
++  }
++
++  if (obj->isLengthPinned()) {
++    JS_ReportErrorNumberASCII(cx, GetErrorMessage, nullptr,
++                              JSMSG_ARRAYBUFFER_LENGTH_PINNED);
++    return false;
++  }
++
++  if (obj->isImmutable()) {
++    JS_ReportErrorNumberASCII(cx, GetErrorMessage, nullptr,
++                              JSMSG_ARRAYBUFFER_IMMUTABLE);
++    return false;
++  }
++
++  if (obj->hasDefinedDetachKey()) {
++    JS_ReportErrorNumberASCII(cx, GetErrorMessage, nullptr,
++                              JSMSG_WASM_NO_TRANSFER);
++    return false;
++  }
++
++  size_t oldByteLength = obj->byteLength();
++  size_t otherByteLength = other->byteLength();
++
++  mozilla::CheckedInt<size_t> checkedNewByteLength =
++      mozilla::CheckedInt<size_t>(oldByteLength) + otherByteLength;
++  if (!checkedNewByteLength.isValid()) {
++    JS_ReportErrorNumberASCII(cx, GetErrorMessage, nullptr,
++                              JSMSG_BAD_ARRAY_LENGTH);
++    return false;
++  }
++
++  size_t newByteLength = checkedNewByteLength.value();
++
++  if (newByteLength > obj->maxByteLength()) {
++    JS_ReportErrorNumberASCII(cx, GetErrorMessage, nullptr,
++                              JSMSG_ARRAYBUFFER_LENGTH_LARGER_THAN_MAXIMUM);
++    return false;
++  }
++
++  obj->resize(newByteLength);
++
++  memcpy(obj->dataPointer() + oldByteLength, other->dataPointer(), other->byteLength());
++
++  args.rval().setObject(*obj);
++  return true;
++}
++
++bool ArrayBufferObject::merge(JSContext* cx, unsigned argc, Value* vp) {
++  CallArgs args = CallArgsFromVp(argc, vp);
++  return CallNonGenericMethod<IsResizableArrayBuffer,
++                              ArrayBufferObject::mergeImpl>(cx, args);
++}
++
+ #ifdef NIGHTLY_BUILD
+ /**
+  * ArrayBuffer.prototype.transferToImmutable ( [ newLength ] )
+diff --git a/js/src/vm/ArrayBufferObject.h b/js/src/vm/ArrayBufferObject.h
+index d2eebd2309df..ea101c8bfea8 100644
+--- a/js/src/vm/ArrayBufferObject.h
++++ b/js/src/vm/ArrayBufferObject.h
+@@ -208,6 +208,7 @@ class ArrayBufferObject : public ArrayBufferObjectMaybeShared {
+   static bool resizeImpl(JSContext* cx, const CallArgs& args);
+   static bool transferImpl(JSContext* cx, const CallArgs& args);
+   static bool transferToFixedLengthImpl(JSContext* cx, const CallArgs& args);
++  static bool mergeImpl(JSContext* cx, const CallArgs& args);
+ #ifdef NIGHTLY_BUILD
+   static bool transferToImmutableImpl(JSContext* cx, const CallArgs& args);
+ #endif
+@@ -471,6 +472,8 @@ class ArrayBufferObject : public ArrayBufferObjectMaybeShared {
+ 
+   static bool transferToFixedLength(JSContext* cx, unsigned argc, Value* vp);
+ 
++  static bool merge(JSContext* cx, unsigned argc, Value* vp);
++
+ #ifdef NIGHTLY_BUILD
+   static bool transferToImmutable(JSContext* cx, unsigned argc, Value* vp);
+ #endif
+-- 
+2.39.5
+
