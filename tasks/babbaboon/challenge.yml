@@ -17,7 +17,7 @@ extra:
 type: dynamic
 connection_info: nc pwn.miptctf.ru 45003
 flags:
-  - MIPT{wh0_l3t_th3_babbaboon_m3rg3_4_b4n4n4_1nt0_1ts3lf?!?}
+  - MIPT{wh0_l3t_th3_babbaboon_m3rg3_4_b4n4n4_1nt0_1ts3lf?!?_qIQjw/H1hfpXwrPH}
 #files:
   #- build/babbaboon.tar.gz
 state: visible

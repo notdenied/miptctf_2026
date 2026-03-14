@@ -15,7 +15,7 @@ extra:
 type: dynamic
 connection_info: nc pwn.miptctf.ru 45004
 flags:
-  - MIPT{t3ll_3v3ry0n3_th4t_4t_MIPT_CTF_th3r3_w4s_0day_pwn_str41ght_fr0m_God_h1ms3lf!}
+  - MIPT{t3ll_3v3ry0n3_th4t_4t_MIPT_CTF_th3r3_w4s_0day_pwn_str41ght_fr0m_God_h1ms3lf!_BWQOGYdrm72TkKKY}
 files:
   - build/holy_cit.tar.gz
 state: visible
