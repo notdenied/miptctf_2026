@@ -13,9 +13,9 @@ extra:
   minimum: 100
   decay: 75
 type: dynamic
-connection_info: nc 45.12.114.80 45001
+connection_info: nc pwn.miptctf.ru 45001
 flags:
-  - MIPT{I_pr0m1s3_n3xt_t1m3_1ll_m4k3_3xpl01t4t10n_34s13r_w1th_v0dk4}
+  - MIPT{r34l_pwn3rs_4r3n't_4fr41d_0f_Und3f1n3d_B3hav10r!}
 files:
   - build/cppub.tar.gz
 state: visible

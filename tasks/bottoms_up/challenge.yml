@@ -13,7 +13,7 @@ extra:
   minimum: 100
   decay: 75
 type: dynamic
-connection_info: nc 45.12.114.80 45002
+connection_info: nc pwn.miptctf.ru 45002
 flags:
     - MIPT{w0w_n1c3_wr4p4r0und_br0!_https://www.youtube.com/watch?v=7n6QssR3ih0}
 tags:

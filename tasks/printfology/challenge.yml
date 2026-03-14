@@ -13,7 +13,7 @@ extra:
   minimum: 100
   decay: 75
 type: dynamic
-connection_info: nc 45.12.114.80 45000
+connection_info: nc pwn.miptctf.ru 45000
 flags:
     - MIPT{c0ngr4ts_w1th_Pr1ntf0l0gy_d3gr33!%!%!%!}
 files:

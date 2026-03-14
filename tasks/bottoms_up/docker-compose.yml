@@ -8,4 +8,4 @@ services:
     restart: always
     environment:
       - JAIL_TIME=300
-      - JAIL_CPU=500
+      - JAIL_CPU=0
