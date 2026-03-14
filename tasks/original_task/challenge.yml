@@ -4,7 +4,7 @@ category: web
 description: |
   Это что, **очередное** приложение для заметок?
 
-state: visible
+state: hidden
 
 type: docker_dynamic
 value: 1 # ctfcli stub
