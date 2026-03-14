@@ -1,0 +1,19 @@
+name: "opel_astra"
+author: "uvicorn"
+category: crypto
+description: |
+  Мы продали красный опель. Все вырученные средства ушли на разработку криптографии на этом цтфе. 
+
+attribution: "Author: [uvicorn](https://t.me/uvicorn)"
+value: 1 # ctfcli stub
+extra:
+  function: logarithmic
+  initial: 1000
+  minimum: 100
+  decay: 50
+type: dynamic
+flags:
+  - MIPT{just_coppersmith????}
+files:
+  - f.sage
+state: visible
