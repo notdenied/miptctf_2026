@@ -27,7 +27,7 @@ if (!url) {
         const page = await browser.newPage();
 
         await page.setCookie({
-            name: "flag",
+            name: "session",
             value: ADMIN_COOKIE,
             domain: APP_HOST,
             path: "/",

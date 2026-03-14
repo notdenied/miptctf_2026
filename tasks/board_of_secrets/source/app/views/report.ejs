@@ -12,19 +12,24 @@
         <a href="/">Board</a>
         <a href="stats">Stats</a>
         <a href="/report">Report to Admin</a>
+        <% if (isAdmin) { %>
+            <a href="/api/secret">My Dear Flag</a>
+        <% } %>
         <% if (user) { %>
             <a href="/logout">Logout (<%= user.username %>)</a>
-            <% } else { %>
-                <a href="/login">Login</a>
-                <a href="/register">Register</a>
-                <% } %>
+        <% } else if (isAdmin) { %>
+            <a href="/logout">Logout (Admin)</a>
+        <% } else { %>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        <% } %>
     </nav>
 
     <div class="container">
         <h1>🐛 Report a Bug</h1>
         <p>Found a bug? Send us a link and our admin will check it out!</p>
         <form method="POST" action="/report" class="task-form">
-            <input type="url" name="url" placeholder="https://..." required />
+            <input type="url" name="url" placeholder="http://127.0.0.1:8080/..." required />
             <button type="submit">Send Report</button>
         </form>
     </div>

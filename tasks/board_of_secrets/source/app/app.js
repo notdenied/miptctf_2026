@@ -7,10 +7,10 @@ const crypto = require("crypto");
 const { spawn } = require("child_process");
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 const FLAG = process.env.FLAG || "MIPT{1234567}"; // MIPT{hex}
-const ADMIN_COOKIE = process.env.ADMIN_COOKIE || FLAG;
+const ADMIN_COOKIE = process.env.ADMIN_COOKIE || "s3cr3t_4dm1n_c00k13";
 const SECRET_KEY = process.env.SECRET_KEY || "super_secret_session_key_42";
 const UPLOAD_DIR = path.join(__dirname, "uploads");
 
@@ -96,7 +96,7 @@ app.use((req, res, next) => {
     if (cookieHeader) {
         cookieHeader.split(";").forEach((cookie) => {
             const parts = cookie.split("=");
-            req.cookies[parts.shift().trim()] = decodeURI(parts.join("="));
+            req.cookies[parts.shift().trim()] = decodeURIComponent(parts.join("="));
         });
     }
     next();
@@ -104,13 +104,22 @@ app.use((req, res, next) => {
 
 app.use((req, res, next) => {
     const userId = parseToken(req.cookies.token);
+    const isAdmin = req.cookies.session === ADMIN_COOKIE;
+    req.is_admin = isAdmin;
+    res.locals.isAdmin = isAdmin;
+
     if (userId) {
         db.get("SELECT * FROM users WHERE id = ?", [userId], (err, row) => {
+            if (err) console.error("[AUTH ERROR]", err);
             req.user = row || null;
+            res.locals.user = req.user;
+            console.log(`[AUTH] User: ${req.user ? req.user.username : "null"}, Admin: ${req.is_admin}`);
             next();
         });
     } else {
         req.user = null;
+        res.locals.user = null;
+        console.log(`[AUTH] User: null, Admin: ${req.is_admin}`);
         next();
     }
 });
@@ -180,13 +189,12 @@ app.get("/logout", (req, res) => {
 });
 
 app.get("/", (req, res) => {
-    const isAdmin = req.cookies.flag === ADMIN_COOKIE;
-    if (!req.user && !isAdmin) return res.redirect("/login");
+    if (!req.user && !req.is_admin) return res.redirect("/login");
 
-    if (isAdmin) {
+    if (req.is_admin) {
         db.all("SELECT * FROM tasks ORDER BY id DESC", [], (err, rows) => {
             if (err) return res.status(500).send("Database error");
-            res.render("index", { tasks: rows, user: req.user });
+            res.render("index", { tasks: rows });
         });
     } else {
         db.all(
@@ -194,21 +202,20 @@ app.get("/", (req, res) => {
             [req.user.id],
             (err, rows) => {
                 if (err) return res.status(500).send("Database error");
-                res.render("index", { tasks: rows, user: req.user });
+                res.render("index", { tasks: rows });
             },
         );
     }
 });
 
 app.get("/task/:id", (req, res) => {
-    const isAdmin = req.cookies.flag === ADMIN_COOKIE;
-    if (!req.user && !isAdmin) return res.redirect("/login");
+    if (!req.user && !req.is_admin) return res.redirect("/login");
     db.get("SELECT * FROM tasks WHERE id = ?", [req.params.id], (err, row) => {
         if (err || !row) return res.status(404).send("Task not found");
-        if (!isAdmin && row.user_id !== req.user.id) {
+        if (!req.is_admin && row.user_id !== req.user.id) {
             return res.status(403).send("Access denied");
         }
-        res.render("task", { task: row, user: req.user });
+        res.render("task", { task: row });
     });
 });
 
@@ -266,15 +273,14 @@ app.post("/task/new", (req, res) => {
 app.get("/task/:id/{*path}", serveAttachment);
 
 function serveAttachment(req, res) {
-    const isAdmin = req.cookies.flag === ADMIN_COOKIE;
-    if (!req.user && !isAdmin) return res.redirect("/login");
+    if (!req.user && !req.is_admin) return res.redirect("/login");
     db.get(
         "SELECT attachment_id, attachment_name, has_attachment, user_id FROM tasks WHERE id = ?",
         [req.params.id],
         (err, row) => {
             if (err || !row || !row.has_attachment)
                 return res.status(404).send("Attachment not found");
-            if (!isAdmin && row.user_id !== req.user.id)
+            if (!req.is_admin && row.user_id !== req.user.id)
                 return res.status(403).send("Access denied");
 
             const filePath = path.join(UPLOAD_DIR, row.attachment_id);
@@ -288,8 +294,7 @@ function serveAttachment(req, res) {
 }
 
 app.get("/stats", (req, res) => {
-    const isAdmin = req.cookies.flag === ADMIN_COOKIE;
-    if (!req.user && !isAdmin) return res.redirect("/login");
+    if (!req.user && !req.is_admin) return res.redirect("/login");
     res.render("stats");
 });
 
@@ -301,7 +306,7 @@ app.get("/api/statistics", (req, res) => {
 });
 
 app.get("/api/secret", (req, res) => {
-    if (req.cookies.flag !== ADMIN_COOKIE) {
+    if (!req.is_admin) {
         return res.status(403).send("Admin access only");
     }
 
@@ -310,16 +315,16 @@ app.get("/api/secret", (req, res) => {
 });
 
 app.get("/report", (req, res) => {
-    if (!req.user) return res.redirect("/login");
-    res.render("report", { user: req.user });
+    if (!req.user && !req.is_admin) return res.redirect("/login");
+    res.render("report");
 });
 
 app.post("/report", (req, res) => {
     if (!req.user) return res.status(401).send("Login required");
     const { url } = req.body;
 
-    if (!url || (!url.startsWith("http://") && !url.startsWith("https://"))) {
-        return res.status(400).send("Invalid URL");
+    if (!url || !url.startsWith("http://127.0.0.1:8080/")) {
+        return res.status(400).send("Invalid URL. Bot only visits http://127.0.0.1:8080/");
     }
 
     console.log(`[BOT] Visiting: ${url}`);
