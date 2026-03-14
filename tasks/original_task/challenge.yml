@@ -13,7 +13,7 @@ extra:
   function: logarithmic
   initial: 1000
   minimum: 100
-  decay: 80
+  decay: 55
   docker_image: original_task:latest
 
 attribution: "Author: [d3n13d](https://t.me/notdenied)"

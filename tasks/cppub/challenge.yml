@@ -11,7 +11,7 @@ extra:
   function: logarithmic
   initial: 1000
   minimum: 100
-  decay: 80
+  decay: 55
 type: dynamic
 connection_info: nc pwn.miptctf.ru 45001
 flags:

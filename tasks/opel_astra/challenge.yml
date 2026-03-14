@@ -10,7 +10,7 @@ extra:
   function: logarithmic
   initial: 1000
   minimum: 100
-  decay: 80
+  decay: 55
 type: dynamic
 flags:
   - MIPT{just_coppersmith????}
