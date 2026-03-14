@@ -18,6 +18,7 @@ extra:
 type: dynamic
 flags:
   - MIPT{46.8466,44.3150}
+  - MIPT{46.8466,44.3149}
 files:
   - public/photo.jpg
 state: visible
