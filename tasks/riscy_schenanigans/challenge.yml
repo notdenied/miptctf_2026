@@ -12,7 +12,7 @@ extra:
   function: logarithmic
   initial: 1000
   minimum: 100
-  decay: 75
+  decay: 100
 type: dynamic
 flags:
   - mipt{custom_instr_crackme_b51a3}`
