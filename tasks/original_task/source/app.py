@@ -26,7 +26,10 @@ NOTES = []
 
 @app.context_processor
 def inject_globals():
-    return {"is_prod": IS_PROD}
+    return {
+        "is_prod": IS_PROD,
+        "app_port": 1337 if IS_PROD else 443
+    }
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -47,7 +50,7 @@ def notes_index():
 def _visit_with_bot(url: str) -> str:
     parsed = urlparse(url)
     scheme = parsed.scheme.lower()
-    if scheme not in {'http', 'https'} and parsed.port not in {443, 4443, None}:
+    if scheme not in {'http', 'https'} or parsed.port not in {443, 4443, None}:
         raise ValueError("only http/https on port 443/4443 is allowed")
 
     assert parsed.hostname, 'wrong host'
@@ -133,7 +136,7 @@ def admin_required(f):
     def decorated_function(*args, **kwargs):
         remote = request.headers.get('X-Forwarded-For', '')
         if remote != "127.0.0.1" and IS_PROD:
-            return "Access denied", 403
+            return "Access denied (nonlocal request)", 403
         return f(*args, **kwargs)
     return decorated_function
 

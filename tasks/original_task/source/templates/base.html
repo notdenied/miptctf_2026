@@ -8,11 +8,11 @@
 </head>
 <body>
   <header>
-    <div><strong>Notes ({{ "PROD" if is_prod else "DEV" }})</strong></div>
+    <div><strong>Notes ({{ "PROD" if is_prod else "DEV" }} at 127.0.0.1:{{ app_port }})</strong></div>
     <nav class="small">
       <a href="{{ url_for('notes_index') }}">Заметки</a>
       <a href="{{ url_for('feedback') }}">Обратная связь</a>
-      <a href="{{ url_for('admin_index') }}" style="color: #ff5555;">[ADMIN]</a>
+      <a href="{{ url_for('admin_index') }}" class="admin-link">[ADMIN]</a>
       {% if request.path.startswith('/admin') %}
         | <a href="{{ url_for('admin_users') }}">Пользователи</a>
         | <a href="{{ url_for('admin_system') }}">Система</a>
