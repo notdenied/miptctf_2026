@@ -1,6 +1,6 @@
 Hi!
 
-This is MIPT CTF Quals 2025 repo.
+This is MIPT CTF Quals 2026 repo.
 
 Folder names in the root directory are self-descriptive enough. :)
 
