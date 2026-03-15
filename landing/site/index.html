@@ -7,7 +7,7 @@
   <title>Главная — ${CTF_NAME}</title>
   <meta name="description"
     content="${CTF_NAME} — соревнование по информационной безопасности от студентов МФТИ, 2026." />
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="stylesheet" href="css/style.css" />
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚩</text></svg>" />
 </head>
@@ -35,13 +35,7 @@
   </nav>
 
   <main class="content">
-
-    <!-- Hero -->
     <section class="hero">
-      <div class="hero-badge">
-        CTF завершён
-      </div>
-
       <h1>
         <span class="gradient-text">${CTF_NAME}</span>
       </h1>
@@ -49,8 +43,6 @@
         Соревнование по информационной безопасности на базе МФТИ.
         Покажи свои навыки в классических категориях: web, pwn, reverse, crypto & misc!
       </p>
-
-
 
       <div class="hero-buttons">
         <a href="https://t.me/miptctf" class="btn-primary">
@@ -71,15 +63,15 @@
         <div class="glass-card">
           <div class="card-icon blue">📝</div>
           <h3>Регистрация</h3>
-          <p>Открыта до начала квалов. Собирай команду и регистрируйся!</p>
-          <div class="date-value">Уже открыта</div>
+          <p>Регистрация на соревнование завершена. Спасибо за участие!</p>
+          <div class="date-value">Завершено</div>
         </div>
 
         <div class="glass-card">
           <div class="card-icon green">⚔️</div>
           <h3>Quals (Online)</h3>
           <p>Jeopardy. Длительность — <strong>24 часа (сутки)</strong>. Решай задачи из разных категорий!</p>
-          <div class="date-value" id="quals-date">${QUALS_DATE}</div>
+          <div class="date-value" id="quals-date">Завершено</div>
         </div>
 
         <div class="glass-card">
