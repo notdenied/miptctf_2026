@@ -1,0 +1,20 @@
+# Required settings
+
+name: feedback
+author: d3n13d
+category: other
+description: |
+  https://forms.yandex.ru/cloud/69b65ed3d046885c38406c33
+
+value: 1
+type: standard
+
+attribution: "Author: [d3n13d](https://t.me/notdenied)"
+image: null
+protocol: null
+host: null
+
+# Optional settings
+
+flags:
+  - MIPT{th4nk$_for_f33db4ck}
